@@ -48,6 +48,6 @@ bash tests/run_all.sh
 | t40.py | liste officielle 2026 : assureur habilité / non habilité, banque, nom ambigu, organisme inconnu ou piégé, pastille, vérificateur libre, liste périmée |
 | t41.py | assureur contrôlé d'après la liste 2026 ; revue d'expert : jeu sain sans alerte, 30 incohérences détectées (dates, montants, statuts, OS, doublons, organismes), tri, filtre, bouton Ouvrir, alerte, anti-XSS |
 | t42.py | marchés regroupés par entreprise : regroupement des variantes d'écriture, fiche entreprise, nouveau marché prérempli, liens garanties/assurances, recherche, bascule liste, anti-XSS |
+| t43.py | avenants à objets multiples : cases à cocher, précisions, ancien objet conservé, étiquettes dans la liste, contrôles de cohérence, recherche (PC et iPhone) |
 
 À lancer après chaque modification, avant de publier.
-| t40.py | avenants à objets multiples : cases à cocher, précisions, ancien objet conservé, étiquettes dans la liste, contrôles de conformité, recherche (PC et iPhone) |
