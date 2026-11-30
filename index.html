@@ -56,7 +56,7 @@ dialog[open]{animation:flip .5s cubic-bezier(.2,.8,.2,1)}@keyframes flip{from{op
 dialog::backdrop{background:var(--bd);backdrop-filter:blur(4px)}
 label{display:block;font-size:12px;color:var(--m);margin-bottom:12px}
 textarea{font:inherit;width:100%;box-sizing:border-box;padding:10px 13px;border:1px solid var(--b);border-radius:12px;background:var(--in);color:var(--t);resize:vertical;margin-top:4px}
-.avr .b{white-space:nowrap}.avs{scroll-margin-top:80px;border:1px solid var(--b);border-radius:14px;padding:10px 12px;margin:4px 0 14px;background:var(--in)}.avs h4{margin:0;font-size:15px;color:var(--t)}.avh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.avr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 10px}.avr div{border:1px solid var(--b);border-radius:10px;padding:6px 9px}.avr small{display:block;font-size:11px;color:var(--m)}.avr b{font-size:13.5px;color:var(--t)}.avl{display:flex;flex-direction:column;gap:8px}.avi{border:1px solid var(--b);border-left:4px solid var(--p);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--t)}.avt small{color:var(--m)}.avi .mcs{margin:5px 0;min-width:0}.avp{margin:4px 0;color:var(--m);white-space:pre-wrap}.avm{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}.avi .ca{margin-top:6px}
+.avr .b{white-space:nowrap}.avrd{margin:-4px 0 12px}.avrd button{width:100%}.avrs{margin:6px 0 0;font-size:12.5px;color:var(--m);line-height:1.5}.avrs.w{color:var(--o,#b45309)}.avok{background:color-mix(in srgb,var(--p) 12%,transparent)!important;border-radius:8px}input.avok,textarea.avok{border-color:var(--p)!important}.avs{scroll-margin-top:80px;border:1px solid var(--b);border-radius:14px;padding:10px 12px;margin:4px 0 14px;background:var(--in)}.avs h4{margin:0;font-size:15px;color:var(--t)}.avh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.avr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:0 0 10px}.avr div{border:1px solid var(--b);border-radius:10px;padding:6px 9px}.avr small{display:block;font-size:11px;color:var(--m)}.avr b{font-size:13.5px;color:var(--t)}.avl{display:flex;flex-direction:column;gap:8px}.avi{border:1px solid var(--b);border-left:4px solid var(--p);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--t)}.avt small{color:var(--m)}.avi .mcs{margin:5px 0;min-width:0}.avp{margin:4px 0;color:var(--m);white-space:pre-wrap}.avm{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}.avi .ca{margin-top:6px}
 fieldset.mo{border:1px solid var(--b);border-radius:12px;padding:8px 12px 4px;margin:0 0 12px;min-width:0}fieldset.mo legend{font-size:12px;color:var(--m);padding:0 4px}.mog{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 12px}.mog label{display:flex;gap:8px;align-items:flex-start;margin:0;padding:5px 0;font-size:13px;color:var(--t);cursor:pointer}.mog input{width:auto;flex:none;margin:2px 0 0;padding:0;min-width:0;accent-color:var(--p)}.moh{margin:4px 0 6px;font-size:12px;color:var(--p);font-weight:600}.moh:empty{display:none}.mcs{display:flex;flex-wrap:wrap;gap:4px;min-width:230px;max-width:420px;white-space:normal}.mc{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--gl);border:1px solid var(--b);font-size:11.5px;line-height:1.6;white-space:normal}label input,label select{margin-top:4px}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .hr{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 18px;border:1px solid var(--b);border-radius:14px;background:var(--in);box-shadow:0 6px 18px -8px var(--gl2)}.hr b{font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:.05em;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;color:transparent}.hr small{font-size:11px;color:var(--m);text-transform:capitalize}
 .mx th,.mx td{white-space:normal}.mx td.c,.mx th.c{text-align:center}.mx th:first-child{text-transform:none;color:var(--t);font-size:13px;text-align:left}.mx small{color:var(--m)}.mx td.t{font-weight:600;background:var(--hv)}.mx b{font-size:15px}.w2{overflow-x:auto}
@@ -393,7 +393,7 @@ html[data-t=dark][data-n] a{color:var(--nc,#2ecc71)}
 <dialog id="cd"></dialog><dialog id="dv"></dialog><dialog id="dlg"><div id="dhd"><h3 id="dt"></h3><div id="dsub"></div></div><div id="df"></div><div class="row"><button onclick="$('#dlg').close()">Annuler</button><button class="pri" onclick="ok()">Enregistrer</button></div></dialog>
 <script>
 if(top!==self){try{top.location=self.location.href}catch(e){document.documentElement.innerHTML='';throw 0}}
-const APPV='9.32',MOB=()=>matchMedia('(max-width:700px)').matches,K='ptua_v3',$=s=>document.querySelector(s),day=864e5,today=new Date(new Date().toDateString());
+const APPV='9.33',MOB=()=>matchMedia('(max-width:700px)').matches,K='ptua_v3',$=s=>document.querySelector(s),day=864e5,today=new Date(new Date().toDateString());
 try{const av=document.getElementById('av');if(av)av.textContent='v'+APPV}catch(e){}
 // ===== v8.7 — Moniteur d’activité : métadonnées uniquement (heure, serveur, taille), jamais le contenu des données =====
 const MON={net:[],ev:[],t0:Date.now(),sent:0,recv:0,hosts:{}};
@@ -590,8 +590,95 @@ if(e=='marches'){const E=['num','objet','titulaire','montant'],L=[...$('#df').ch
   const up=()=>{const f=osFin(fo());pv.textContent=f?'➜ La durée court du '+fd(fo().date)+' au '+fdd(f):'Saisissez la date et une durée (mois et/ou jours) pour voir la date de fin.'};
   $('#df').oninput=up;$('#df').onchange=up;up()}
  if(e!='reunions')$('#df').insertAdjacentHTML('beforeend',`<label>📎 Joindre le scan du document (photo ou PDF)${it.files&&it.files.length?` — ${it.files.length} déjà joint(s)`:''}<input type="file" id="fa" accept="image/*,application/pdf" multiple></label>`);
+ if(e=='avenants')avReadUI(it);
  $('#dlg').showModal();
 }
+// ===== v9.33 — Lecture automatique de l’avenant joint : objets, précisions, montant, délai, n° et date =====
+// Tout se fait sur l’appareil (texte du PDF, sinon lecture du scan). Rien n’est enregistré sans « Enregistrer ».
+const AVW={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,treize:13,quatorze:14,quinze:15,seize:16,dixhuit:18,vingt:20,trente:30,quarante:40,quarantecinq:45,cinquante:50,soixante:60,soixantedix:70,quatrevingt:80,quatrevingts:80,quatrevingtdix:90,cent:100,centvingt:120,centquatrevingt:180,centquatrevingts:180};
+const AVRX=[
+ ['Augmentation du montant / de la masse des travaux',/(augment\w*|accroissement|hausse|majoration|rehauss\w*)[^.;\n]{0,60}(montant|masse|cout|prix du marche|enveloppe)|(montant|masse des travaux|cout)[^.;\n]{0,60}(augment\w*|porte\w* a|passe\w* (a|de)|rehauss\w*|major\w*)|plus[- ]?values?/],
+ ['Diminution du montant / de la masse des travaux',/(diminu\w*|reduction|baisse|minoration)[^.;\n]{0,60}(montant|masse|cout|prix du marche|enveloppe)|(montant|masse des travaux|cout)[^.;\n]{0,60}(diminu\w*|ramene\w* a|redui\w*|minor\w*)|moins[- ]?values?|suppression (de|des) (travaux|prestations|ouvrages)/],
+ ['Travaux ou prestations complémentaires',/(travaux|prestations|ouvrages|services|fournitures|taches)\s+(complementaires|supplementaires|additionnel\w*|nouveaux|nouvelles|non prevu\w*)/],
+ ['Modification des quantités',/quantites?\b/],
+ ['Introduction de prix nouveaux',/prix\s+nouveaux|nouveaux\s+prix|prix\s+unitaires?\s+nouveaux|creation\s+de\s+(nouveaux\s+)?prix|bordereau\s+des\s+prix\s+(complementaire|additionnel)/],
+ ['Prolongation du délai d’exécution',/(prolong\w*|proroga\w*|prorog\w*|report\w*|extension|allonge\w*|rallonge\w*)[^.;\n]{0,60}(delai|duree|date d'achevement|date de fin)|(delai|duree)[^.;\n]{0,60}(prolong\w*|prorog\w*|porte\w* a|passe\w* (a|de)|augment\w*|rallong\w*)|delai\s+supplementaire|delai\s+additionnel/],
+ ['Modification technique / des spécifications',/(modif\w*|changement|adaptation|revision)[^.;\n]{0,50}(technique|specification|conception|plans?\b|variante|trace|caracteristique|dimension)/],
+ ['Modification du calendrier ou du phasage',/calendrier\s+(d'execution|des travaux|previsionnel)|planning|phasage|chronogramme/],
+ ['Révision ou actualisation des prix',/(revision|actualisation|indexation)\s+(des\s+)?prix|formule\s+de\s+revision/],
+ ['Modification des modalités de paiement ou des avances',/(modalites|conditions|echeancier|calendrier)\s+(de|des)\s+(paiement|reglement)s?|avance\s+(de\s+demarrage|forfaitaire)[^.;\n]{0,60}(modif|augment|porte|complement|nouvelle)|(modif\w*|augment\w*)[^.;\n]{0,40}avance/],
+ ['Modification des garanties ou des assurances',/(garanties?|cautions?|cautionnement|assurances?|polices?)\b[^.;\n]{0,50}(modif\w*|complement\w*|prorog\w*|ajust\w*|reconstitu\w*|actualis\w*|augment\w*)|(modif\w*|complement\w*|prorog\w*|ajust\w*|reconstitu\w*|actualis\w*)[^.;\n]{0,50}(garanties?|cautions?|cautionnement|assurances?)\b/],
+ ['Changement de titulaire (cession, fusion, groupement)',/(changement|substitution|transfert|cession)\s+(du|de|d')\s*(titulaire|attributaire|cocontractant|marche)|fusion|absorption|nouveau\s+titulaire|(entree|sortie|retrait)\s+(d'un\s+)?(membre|cotraitant)/],
+ ['Sous-traitance',/sous[- ]?trait/],
+ ['Changement de domiciliation bancaire',/domiciliation|compte\s+bancaire|references\s+bancaires|changement\s+de\s+banque|\brib\b/],
+ ['Rectification d’une erreur matérielle',/(rectif\w*|correction)[^.;\n]{0,40}(erreur|omission|coquille)|erreur\s+materielle/]];
+function avSection(raw){
+ // repère la partie « Objet » de l’avenant (et non l’objet du marché en page de garde)
+ const N=anN(raw),L=[];let p=0;for(const l of N.split('\n')){L.push({i:p,s:l.trim()});p+=l.length+1}
+ const isArt=s=>/^(article|art\.)\s*(\d+|[ivxl]+\b|premier|1er|deux|trois|quatre|cinq|six|second)/.test(s);
+ let k=-1,inline=-1;
+ for(let j=0;j<L.length&&k<0;j++)if(/objet\s+(du\s+present\s+avenant|de\s+l'avenant|de\s+l'avenant\s+n)/.test(L[j].s)&&L[j].s.length<160)k=j;
+ for(let j=0;j<L.length&&k<0;j++)if(/^(article|art\.)\s*(1\b|1er|premier|i\b)[^a-z0-9]{0,6}[^\n]{0,30}objet/.test(L[j].s))k=j;
+ if(k<0){const m=/(le\s+present\s+avenant|l'avenant|cet\s+avenant|le\s+present\s+acte)\s+(a\s+pour\s+objets?|porte\s+sur|vise\s+a|a\s+pour\s+but)/.exec(N);if(m)inline=m.index}
+ for(let j=0;j<L.length&&k<0&&inline<0;j++)if(/^objets?\s*[:.\-–]/.test(L[j].s)&&!/^objets?\s*[:.\-–]?\s*(du|de\s+l'|de\s+la)\s*(marche|appel|consultation|dao|contrat)/.test(L[j].s))k=j;
+ if(k<0&&inline<0)return null;
+ let a,b;
+ if(inline>=0){a=inline;let j=L.findIndex(l=>l.i>inline);if(j<0)j=L.length;
+  for(;j<L.length&&!isArt(L[j].s);j++);b=j<L.length?L[j].i:N.length}
+ else{const h=L[k];const after=h.s.replace(/^.*?objets?(\s+(du\s+present\s+avenant|de\s+l'avenant(\s+n\S*\s*\S*)?))?\s*[:.\-–]*\s*/,'');
+  const e0=N.indexOf('\n',h.i),full=N.slice(h.i,e0<0?N.length:e0).trimEnd();a=h.i+full.length-after.length;
+  let j=k+1;for(;j<L.length&&!isArt(L[j].s);j++);b=j<L.length?L[j].i:N.length}
+ b=Math.min(b,a+2500);
+ const txt=raw.slice(a,b).replace(/\r/g,'').split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n').replace(/^[:.\-–\s]+/,'').trim();
+ return txt?{txt,n:anN(txt)}:null}
+function avNum(w,d){if(d)return +d;w=String(w||'').replace(/[\s-]/g,'');return AVW[w]||(/^\d+$/.test(w)?+w:0)}
+function avDetect(raw,base){const o={objets:[]},sec=avSection(raw),N=anN(raw).replace(/\n/g,' '),T=(sec?sec.n:anN(raw).slice(0,6000)).replace(/\n/g,' ');
+ for(const [lab,re] of AVRX)if(re.test(T))o.objets.push(lab);
+ if(sec){o.precision=sec.txt.slice(0,1500);if(!o.objets.length)o.objets.push('Autre (préciser ci-dessous)')}
+ // n° de l’avenant
+ let m=/avenant\s*(?:n\s*°|n°|no\b|numero|n\s*o\b|nº)\s*[:.]?\s*([0-9]{1,3}(?:[\/.\-][0-9a-z]{1,10})*)/.exec(N);if(m)o.num='Avenant n° '+m[1].toUpperCase();
+ else if((m=/^\s*avenant\s+(\d{1,2})\b/.exec(N)))o.num='Avenant n° '+m[1];
+ else if((m=/(premier|1er|deuxieme|second|troisieme|quatrieme|cinquieme)\s+avenant/.exec(N)))o.num='Avenant n° '+({premier:1,'1er':1,deuxieme:2,second:2,troisieme:3,quatrieme:4,cinquieme:5}[m[1]]);
+ // délai : mois et/ou jours
+ const DW="(\\d{1,3}|[a-z]+(?:[- ][a-z]+){0,2})\\s*(?:\\(\\s*0*(\\d{1,3})\\s*\\))?\\s*(mois|jours?|semaines?)";
+ const dz=new RegExp("(?:prolong\\w*|prorog\\w*|proroga\\w*|delai\\s+supplementaire|delai\\s+additionnel|rallong\\w*|augment\\w*|report\\w*)[^.;\\n]{0,80}?(?:de|d'|pour|a|:)?\\s*"+DW+"(?:\\s*(?:et|\\+)\\s*"+DW+")?").exec(T)||new RegExp("(?:prolong\\w*|prorog\\w*|delai\\s+supplementaire)[^.;\\n]{0,80}?"+DW).exec(N);
+ if(dz){const put=(w,d,u)=>{const n=avNum(w,d);if(!n)return;if(/mois/.test(u))o.delaiM=(o.delaiM||0)+n;else if(/semaine/.test(u))o.delai=(o.delai||0)+n*7;else o.delai=(o.delai||0)+n};put(dz[1],dz[2],dz[3]);if(dz[4])put(dz[4],dz[5],dz[6])}
+ // variation de montant
+ const NUM='(\\d{1,3}(?:[ .]\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?)\\s*(milliards?|millions?)?';
+ const neg=/(diminu\w*|reduction|moins[- ]?value|minor\w*|ramene)/;
+ m=new RegExp("(?:montant|cout|incidence\\s+financiere)\\s+(?:total\\s+)?(?:du\\s+present\\s+avenant|de\\s+l'avenant|de\\s+cet\\s+avenant)[^0-9\\n]{0,60}?"+NUM).exec(N)
+  ||new RegExp("(?:augment\\w*|major\\w*|diminu\\w*|redu\\w*|minor\\w*|plus[- ]?value|moins[- ]?value)[^0-9.;\\n]{0,70}?(?:de|d'un montant de|:)\\s*"+NUM+"\\s*(?:f\\s*cfa|fcfa|xof|francs?)").exec(N);
+ if(m){const v=anMoney(m[1],m[2]||'');if(v>=1000){const c=N.slice(Math.max(0,m.index-20),m.index+m[0].length);o.montant=neg.test(c)?-v:v}}
+ if(o.montant==null&&base>0){m=new RegExp("(?:montant|cout)\\s+(?:total\\s+)?(?:du\\s+marche|des\\s+travaux)[^0-9.;\\n]{0,60}?(?:porte|passe|ramene|fixe|s'eleve)\\w*\\s*(?:desormais\\s+)?(?:a|de\\s+[^0-9\\n]{0,40}a)\\s*"+NUM).exec(N);
+  if(m){const v=anMoney(m[1],m[2]||'');if(v>=1000&&v!=base)o.montant=v-base}}
+ // date de signature (dernière mention « fait à …, le … » / « en date du »)
+ for(const d of anDates(N)){const c=N.slice(Math.max(0,d.i-45),d.i);if(/(fait\s+a\s+[a-z' .-]{2,30},?\s*le|signe\w*\s+le|en\s+date\s+du)\s*:?\s*$/.test(c))o.date=d.d}
+ return o}
+async function avTextFile(file,prog){const pdf=file.type=='application/pdf'||/\.pdf$/i.test(file.name||'');
+ if(pdf){const b=new Uint8Array(await file.arrayBuffer());let t=await pdfText(b).catch(()=>'');if(t.replace(/\s/g,'').length<OCK){prog('lecture du scan…');t=await ocPdf(b,p=>prog('lecture du scan, '+p))}return t}
+ if(/^image\//.test(file.type)){prog('lecture de la photo…');return ocImg(file)}return''}
+async function avRead(){const st=$('#avrs'),bt=$('#avrb');if(!st)return;const it=cur.id?db.avenants.find(x=>x.id==cur.id)||{}:{},pick=[...($('#fa')?.files||[])];
+ const say=(h,c)=>{if($('#avrs')){st.className='avrs'+(c?' '+c:'');st.innerHTML=h}};
+ if(!pick.length&&!(it.files||[]).length)return say('Joignez d’abord l’avenant (PDF ou photo) : il sera lu automatiquement.');
+ if(bt)bt.disabled=true;ocStop=false;let raw='';
+ try{if(pick.length){for(const f of pick)raw+='\n\n'+await avTextFile(f,p=>say('⏳ '+esc(f.name)+' : '+esc(p)))}
+  else for(const f of it.files){say('⏳ Lecture de '+esc(f.n)+'…');raw+='\n\n'+(await ocFile(f,p=>say('⏳ '+esc(f.n)+' : '+esc(p)))).t}}
+ catch(e){return say('⚠️ Lecture impossible : '+esc((e&&e.message)||'document illisible')+'. Vous pouvez remplir les champs à la main.','w')}
+ finally{try{await ocEnd()}catch(e){}if(bt)bt.disabled=false}
+ if(!$('#avrs'))return;
+ if(raw.replace(/\s/g,'').length<OCK)return say('⚠️ Aucun texte lisible dans ce document (scan trop flou ou trop sombre ?). Remplissez les champs à la main ou reprenez une photo plus nette.','w');
+ const mid=$('#df [name=marche]')?.value,m=db.marches.find(x=>x.id==mid),base=m?(+m.montant||0)+db.avenants.filter(a=>a.marche==m.id&&a.id!=cur.id).reduce((t,a)=>t+(+a.montant||0),0):0;
+ const o=avDetect(raw,base),done=[];
+ const fill=(k,v,lb)=>{const el=$('#df [name="'+k+'"]');if(!el||v==null||v==='')return;if(String(el.value).trim()){if(String(el.value).trim()!=String(v))done.push(lb+' lu : '+esc(String(k=='montant'?fmt(v)+' FCFA':k=='date'?fd(v):v))+' <small>(votre saisie est conservée)</small>');return}
+  el.value=v;el.classList.add('avok');done.push(lb+' : '+esc(String(k=='montant'?(v>0?'+':'')+fmt(v)+' FCFA':k=='date'?fd(v):k=='delaiM'?v+' mois':k=='delai'?v+' jour(s)':k=='objet'?'rempli':v)))};
+ const fs=$('#df fieldset.mo');let nc=0;if(fs){for(const lab of o.objets){const c=[...fs.querySelectorAll('input[type=checkbox]')].find(x=>x.value==lab);if(c&&!c.checked){c.checked=true;c.closest('label').classList.add('avok');nc++}}fs.dispatchEvent(new Event('change',{bubbles:true}))}
+ fill('num',o.num,'N° avenant');fill('date',o.date,'Date de signature');fill('objet',o.precision,'Précisions sur l’objet');fill('montant',o.montant,'Variation de montant');fill('delaiM',o.delaiM,'Délai (mois)');fill('delai',o.delai,'Délai (jours)');
+ $('#df').dispatchEvent(new Event('input',{bubbles:true}));
+ const n=o.objets.length;
+ say(`<b>🔍 Avenant lu.</b> ${n?`${n} objet${n>1?'s':''} repéré${n>1?'s':''} et coché${n>1?'s':''}${nc<n?` (${n-nc} déjà coché${n-nc>1?'s':''})`:''}`:'Aucun objet reconnu : cochez-les à la main.'}${done.length?'<br>'+done.join('<br>'):''}${o.precision?'':'<br><small>La partie « Objet » n’a pas été trouvée : vérifiez les cases cochées.</small>'}<br><small>Les champs remplis sont surlignés. <b>Vérifiez-les</b> avant d’enregistrer : la lecture automatique peut se tromper.</small>`,n?'':'w')}
+function avReadUI(it){const l=$('#fa')?.closest('label');if(!l)return;
+ l.insertAdjacentHTML('afterend',`<div class="avrd"><button type="button" id="avrb" onclick="avRead()">🔍 Lire l’avenant et remplir automatiquement</button><p id="avrs" class="avrs">${(it.files||[]).length?'Cliquez pour relire l’avenant déjà joint.':'Dès que vous joignez l’avenant (PDF ou photo), l’application lit sa partie « Objet » et remplit le formulaire.'}</p></div>`);
+ $('#fa').addEventListener('change',()=>{if($('#fa').files.length)avRead()})}
 // ===== v9.32 — Les avenants sont gérés dans la fiche du marché (plus d’onglet séparé) =====
 let lastId='',avBack='';
 function avSec(mid){

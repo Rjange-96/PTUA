@@ -1,11 +1,10 @@
 {
- "version": "9.32",
+ "version": "9.33",
  "date": "2026-11-30",
  "importance": "normale",
  "notes": [
-  "Avenants intégrés aux marchés : l’onglet « Avenants » disparaît du menu. Les avenants se gèrent désormais dans la fiche de chaque marché (section « 📑 Avenants »).",
-  "Dans la fiche marché : montant initial, cumul des avenants (en FCFA et en %), montant actualisé, délai ajouté et fin prévue, puis la liste des avenants avec Modifier, Documents et Supprimer.",
-  "Bouton « ＋ Ajouter un avenant » : la fiche marché est enregistrée avant (rien n’est perdu) et vous y revenez automatiquement après l’avenant.",
-  "Bouton 📑 ajouté dans la liste des marchés et dans les fiches entreprise. Vos avenants existants sont conservés tels quels."
+  "Avenants : en joignant l’avenant (PDF ou photo), l’application lit sa partie « Objet » et coche automatiquement les objets correspondants. Les précisions sont remplies avec le texte de l’objet.",
+  "Elle propose aussi le n° de l’avenant, la date de signature, la variation de montant et le délai (mois et/ou jours). Les champs remplis sont surlignés : vérifiez-les avant d’enregistrer.",
+  "Ce que vous avez déjà saisi n’est jamais écrasé. La lecture se fait sur votre appareil : aucun document n’est envoyé à un service extérieur."
  ]
 }
