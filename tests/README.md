@@ -49,5 +49,6 @@ bash tests/run_all.sh
 | t41.py | assureur contrôlé d'après la liste 2026 ; revue d'expert : jeu sain sans alerte, 30 incohérences détectées (dates, montants, statuts, OS, doublons, organismes), tri, filtre, bouton Ouvrir, alerte, anti-XSS |
 | t42.py | marchés regroupés par entreprise : regroupement des variantes d'écriture, fiche entreprise, nouveau marché prérempli, liens garanties/assurances, recherche, bascule liste, anti-XSS |
 | t43.py | avenants à objets multiples : cases à cocher, précisions, ancien objet conservé, étiquettes dans la liste, contrôles de cohérence, recherche (PC et iPhone) |
+| t44.py | avenants intégrés à la fiche marché : onglet retiré, section dans le marché (cumul, montant actualisé, fin prévue), ajout sans perte de la fiche, retour au marché, modifier/annuler, suppression en corbeille, nouveau marché, recherche (PC et iPhone) |
 
 À lancer après chaque modification, avant de publier.
