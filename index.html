@@ -392,7 +392,7 @@ html[data-t=dark][data-n] a{color:var(--nc,#2ecc71)}
 <dialog id="cd"></dialog><dialog id="dv"></dialog><dialog id="dlg"><div id="dhd"><h3 id="dt"></h3><div id="dsub"></div></div><div id="df"></div><div class="row"><button onclick="$('#dlg').close()">Annuler</button><button class="pri" onclick="ok()">Enregistrer</button></div></dialog>
 <script>
 if(top!==self){try{top.location=self.location.href}catch(e){document.documentElement.innerHTML='';throw 0}}
-const APPV='9.30',MOB=()=>matchMedia('(max-width:700px)').matches,K='ptua_v3',$=s=>document.querySelector(s),day=864e5,today=new Date(new Date().toDateString());
+const APPV='9.31',MOB=()=>matchMedia('(max-width:700px)').matches,K='ptua_v3',$=s=>document.querySelector(s),day=864e5,today=new Date(new Date().toDateString());
 try{const av=document.getElementById('av');if(av)av.textContent='v'+APPV}catch(e){}
 // ===== v8.7 — Moniteur d’activité : métadonnées uniquement (heure, serveur, taille), jamais le contenu des données =====
 const MON={net:[],ev:[],t0:Date.now(),sent:0,recv:0,hosts:{}};
@@ -411,7 +411,7 @@ const S={
 marches:{t:'Marché',f:[['titulaire','Titulaire'],['num','N° marché'],['objet','Objet'],['montant','Montant (FCFA)','number'],['debut','Démarrage','date'],['delaiM','Délai (mois)','number'],['delai','Délai (jours) — s’ajoute aux mois','number'],['reception','Date de réception','date'],['garmois','Délai de garantie (mois)','number'],['fin_garantie','Fin du délai de garantie / réception définitive','date'],['taux','Pénalité (‰ / jour)','number'],['plafond','Plafond pénalités (%)','number'],['doc','Référence document / lien']]},
 garanties:{t:'Garantie',f:[['marche','Marché','ref'],['type','Type','sel',['Avance de démarrage','Bonne exécution','Retenue de garantie','Soumission','Performance environnementale et sociale']],['organisme','Organisme garant'],['montant','Montant (FCFA)','number'],['emission','Date d’émission','date'],['echeance','Date d’échéance (si fixée)','date'],['statut','Statut','sel',['Émise','Active','Expirée','Mainlevée obtenue']],['evt','Événement marquant la fin de la garantie'],['fin_ev','Événement de fin survenu','sel',['—','Remboursement intégral de l’avance de démarrage','PV de réception provisoire','PV de réception définitive','Mainlevée du Bénéficiaire']],['fin_date','Date de l’événement de fin','date'],['mainlevee','Date de mainlevée','date'],['doc','Référence document / lien']]},
 os:{t:'Ordre de service',f:[['marche','Marché','ref'],['num','N° OS'],['type','Type','sel',['Démarrage','Arrêt','Reprise','Prolongation','Autre']],['date','Date — à compter du','date'],['dureeM','Durée (mois)','number'],['jours','Durée (jours) — s’ajoute aux mois','number'],['note','Observation']]},
-avenants:{t:'Avenant',f:[['marche','Marché','ref'],['num','N° avenant'],['date','Date de signature','date'],['objets','Objet(s) de l’avenant','multi',AVOBJ],['objet','Précisions sur l’objet','area'],['montant','Variation de montant (FCFA)','number'],['delai','Délai supplémentaire (jours)','number']]},
+avenants:{t:'Avenant',f:[['marche','Marché','ref'],['num','N° avenant'],['date','Date de signature','date'],['objets','Objet(s) de l’avenant','multi',AVOBJ],['objet','Précisions sur l’objet','area'],['montant','Variation de montant (FCFA)','number'],['delaiM','Délai supplémentaire (mois)','number'],['delai','Délai supplémentaire (jours) — s’ajoute aux mois','number']]},
 assurances:{t:'Assurance',f:[['marche','Marché','ref'],['type','Type d’assurance','sel',['Tous risques chantier (TRC)','Responsabilité civile (RC)','Garantie décennale','Accidents du travail','Multirisque matériel / engins','Transport des marchandises','Autre']],['assureur','Compagnie d’assurance'],['police','N° de police'],['assure','Assuré / souscripteur'],['montant','Capital / montant assuré (FCFA)','number'],['prime','Prime (FCFA)','number'],['effet','Date d’effet','date'],['echeance','Date d’échéance','date'],['statut','Statut','sel',['Active','En attente de justificatif','Expirée','Résiliée']],['note','Observation'],['doc','Référence document / lien']]},
 reserves:{t:'Réserve',f:[['marche','Marché','ref'],['type','Réception','sel',['Réception provisoire','Réception définitive']],['objet','Réserve (objet)'],['date','Date de notification','date'],['delai','Délai de levée (jours)','number'],['levee','Date de levée','date'],['statut','Statut','sel',['Ouverte','Levée']],['note','Observation']]},
 reunions:{t:'Réunion',f:[['objet','Objet / titre'],['marche','Marché (facultatif)','ref'],['date','Date','date'],['participants','Participants'],['statut','Statut','sel',['Enregistrement en cours','Transcription en cours','Terminé','Erreur']]]}};
@@ -476,7 +476,7 @@ function calc(m){
  const ev=db.os.filter(o=>o.marche==m.id&&(o.type=='Arrêt'||o.type=='Reprise')&&o.date).sort((a,b)=>a.date<b.date?-1:1);
  for(const o of ev){if(o.type=='Arrêt'&&!st)st=D(o.date);else if(o.type=='Reprise'&&st){arret+=diff(D(o.date),st);st=null}}
  if(st)arret+=Math.max(0,diff(ref,st));
- const d0=D(m.debut),wm=Math.trunc(+m.delaiM||0),x=new Date(d0);x.setMonth(x.getMonth()+wm);if(x.getDate()!=d0.getDate())x.setDate(0);const fin=new Date(x.getTime()+((+m.delai||0)+Math.round(((+m.delaiM||0)-wm)*30)+arret+av.reduce((t,a)=>t+(+a.delai||0),0)+db.os.filter(o=>o.marche==m.id&&o.type=='Prolongation').reduce((t,o)=>t+osDays(o),0))*day),retard=Math.max(0,diff(ref,fin));
+ const tM=(+m.delaiM||0)+av.reduce((t,a)=>t+(+a.delaiM||0),0),d0=D(m.debut),wm=Math.trunc(tM),x=new Date(d0);x.setMonth(x.getMonth()+wm);if(x.getDate()!=d0.getDate())x.setDate(0);const fin=new Date(x.getTime()+((+m.delai||0)+Math.round((tM-wm)*30)+arret+av.reduce((t,a)=>t+(+a.delai||0),0)+db.os.filter(o=>o.marche==m.id&&o.type=='Prolongation').reduce((t,o)=>t+osDays(o),0))*day),retard=Math.max(0,diff(ref,fin));
  const plaf=M*(+m.plafond||0)/100;let pen=M*(+m.taux||0)/1000*retard;if(plaf)pen=Math.min(pen,plaf);pen=Math.min(pen,M);
  return{arret,fin,retard,pen,plaf,M};
 }
@@ -567,10 +567,16 @@ function edit(e,id){
    up=()=>{const a=[...fs.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);h.value=a.join(' ; ');
     if(e!='avenants'){hp.textContent='';return}const t=[];
     if(a.some(x=>AVF.includes(x)))t.push('incidence financière : renseignez la « Variation de montant » (négative pour une diminution)');
-    if(a.includes('Prolongation du délai d’exécution'))t.push('renseignez le « Délai supplémentaire »');
+    if(a.includes('Prolongation du délai d’exécution'))t.push('renseignez le « Délai supplémentaire » (en mois et/ou en jours)');
     if(a.some(x=>x.startsWith('Autre')))t.push('décrivez l’objet « Autre » dans les précisions');
     hp.textContent=a.length?a.length+' objet'+(a.length>1?'s':'')+' coché'+(a.length>1?'s':'')+(t.length?' — '+t.join(' ; ')+'.':'.'):''};
    fs.addEventListener('change',up);up()});
+ if(e=='avenants'){const pv=document.createElement('p');pv.id='pv';pv.style.cssText='margin:0 0 10px;font-weight:600;color:var(--p)';$('#df [name=delai]').closest('label').after(pv);
+  const up=()=>{const f=fo(),m=db.marches.find(x=>x.id==f.marche);if(!m){pv.textContent='';return}
+   const keep=db.avenants;db.avenants=keep.filter(x=>x.id!=cur.id);const r0=calc(m);db.avenants=[...db.avenants,{...f,id:'~prev'}];const r1=calc(m);db.avenants=keep;
+   const dl=[+f.delaiM?f.delaiM+' mois':'',+f.delai?f.delai+' jour(s)':''].filter(Boolean).join(' + ');
+   pv.textContent=!r1?'Renseignez la date de démarrage et le délai du marché '+(m.num||'')+' pour voir sa nouvelle date de fin.':dl?'➜ Avec cet avenant (+'+dl+'), fin prévue du marché : '+fdd(r1.fin)+' (au lieu du '+fdd(r0.fin)+').':'➜ Fin prévue du marché : '+fdd(r1.fin)+'.'};
+  $('#df').addEventListener('input',up);$('#df').addEventListener('change',up);up()}
 if(e=='marches'){const E=['num','objet','titulaire','montant'],L=[...$('#df').children].filter(l=>!E.includes(l.querySelector('[name]').name)),d=document.createElement('details');
   d.open=!!id;d.innerHTML='<summary style="cursor:pointer;margin:4px 0 14px;font-weight:600;color:var(--p)">＋ Plus d’informations (à compléter plus tard)</summary>';L.forEach(l=>d.appendChild(l));$('#df').appendChild(d);
   if(!id)$('#df').insertAdjacentHTML('afterbegin','<p style="margin:0 0 12px;color:var(--m);font-size:13px">Seul le <b>N° de marché</b> est obligatoire : enregistrez maintenant et complétez le reste plus tard (délai en mois ou en jours, dates, montants…).</p>')}
@@ -2157,8 +2163,9 @@ function coh(){const o=[],A=['Émise','Active'],P=RF().p,yr=today.getFullYear();
     const ob=mvals(a.objets),mt=+a.montant||0;
     if(!ob.length&&!a.objet)add('info','avenants',a,'Objet de l’avenant non renseigné.','Cocher le ou les objets de l’avenant.');
     if(ob.some(x=>AVF.includes(x))&&!mt)add('info','avenants',a,'Objet à incidence financière coché ('+ob.filter(x=>AVF.includes(x)).join(', ')+'), mais variation de montant non renseignée.','Renseigner la variation de montant (0 si l’avenant est sans incidence financière).');
-    if(ob.includes('Prolongation du délai d’exécution')&&!(+a.delai))add('info','avenants',a,'Prolongation du délai cochée, mais délai supplémentaire non renseigné.','Renseigner le délai supplémentaire (jours).');
-    if(+a.delai>0&&ob.length&&!ob.includes('Prolongation du délai d’exécution'))add('info','avenants',a,'Délai supplémentaire de '+a.delai+' j saisi, mais l’objet « Prolongation du délai d’exécution » n’est pas coché.','Cocher cet objet ou corriger le délai.');
+    const avD=(+a.delai||0)+(+a.delaiM||0),avTx=[+a.delaiM?a.delaiM+' mois':'',+a.delai?a.delai+' j':''].filter(Boolean).join(' + ');
+    if(ob.includes('Prolongation du délai d’exécution')&&!avD)add('info','avenants',a,'Prolongation du délai cochée, mais délai supplémentaire non renseigné.','Renseigner le délai supplémentaire (en mois et/ou en jours).');
+    if(avD>0&&ob.length&&!ob.includes('Prolongation du délai d’exécution'))add('info','avenants',a,'Délai supplémentaire de '+avTx+' saisi, mais l’objet « Prolongation du délai d’exécution » n’est pas coché.','Cocher cet objet ou corriger le délai.');
     if(ob.includes('Diminution du montant / de la masse des travaux')&&!ob.includes('Augmentation du montant / de la masse des travaux')&&mt>0)add('warn','avenants',a,'Objet « Diminution du montant » coché, mais la variation saisie est positive (+'+fmt(mt)+' FCFA).','Saisir la diminution en négatif (ex. -5000000).');
     if(ob.includes('Augmentation du montant / de la masse des travaux')&&!ob.includes('Diminution du montant / de la masse des travaux')&&mt<0)add('warn','avenants',a,'Objet « Augmentation du montant » coché, mais la variation saisie est négative ('+fmt(mt)+' FCFA).','Vérifier le signe de la variation de montant.');
     if(ob.some(x=>x.startsWith('Autre'))&&!a.objet)add('info','avenants',a,'Objet « Autre » coché sans précision.','Décrire l’objet dans « Précisions sur l’objet ».')});
