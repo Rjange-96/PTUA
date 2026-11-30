@@ -52,5 +52,6 @@ bash tests/run_all.sh
 | t44.py | avenants intégrés à la fiche marché : onglet retiré, section dans le marché (cumul, montant actualisé, fin prévue), ajout sans perte de la fiche, retour au marché, modifier/annuler, suppression en corbeille, nouveau marché, recherche (PC et iPhone) |
 | t45.py | lecture automatique de l'avenant joint : partie « Objet » repérée (pas l'objet du marché), objets cochés, précisions, n°, date, montant, délai ; saisie existante conservée ; PDF texte, photo et PDF scanné (OCR) (préparer avec `python3 tests/t45_gen.py`) |
 | t46.py | type de garantie « Parfait achèvement » : liste, clause de fin, enregistrement, contrôle de l'événement de fin, alerte de mainlevée après réception définitive, exigences par défaut (PC et iPhone) |
+| t47.py | garanties intégrées à la fiche marché : section (total, taux de bonne exécution, échues), ajout sans perte de la fiche, retour au marché, modifier/annuler, suppression, analyse, nouveau marché, onglet conservé (PC et iPhone) |
 
 À lancer après chaque modification, avant de publier.
