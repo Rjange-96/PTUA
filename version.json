@@ -1,10 +1,10 @@
 {
- "version": "9.33",
+ "version": "9.34",
  "date": "2026-11-30",
  "importance": "normale",
  "notes": [
-  "Avenants : en joignant l’avenant (PDF ou photo), l’application lit sa partie « Objet » et coche automatiquement les objets correspondants. Les précisions sont remplies avec le texte de l’objet.",
-  "Elle propose aussi le n° de l’avenant, la date de signature, la variation de montant et le délai (mois et/ou jours). Les champs remplis sont surlignés : vérifiez-les avant d’enregistrer.",
-  "Ce que vous avez déjà saisi n’est jamais écrasé. La lecture se fait sur votre appareil : aucun document n’est envoyé à un service extérieur."
+  "Garanties : nouveau type « Parfait achèvement ». Clause de fin proposée : expiration au procès-verbal de réception définitive (fin du délai de garantie) ou par mainlevée du Bénéficiaire.",
+  "Le type est pris en compte partout : statistiques, présentation, analyse du document joint, exigences du marché, contrôle de l’événement de fin.",
+  "Alerte si une garantie de parfait achèvement reste active alors que la réception définitive est prononcée ou dépassée."
  ]
 }

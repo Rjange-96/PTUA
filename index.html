@@ -393,7 +393,7 @@ html[data-t=dark][data-n] a{color:var(--nc,#2ecc71)}
 <dialog id="cd"></dialog><dialog id="dv"></dialog><dialog id="dlg"><div id="dhd"><h3 id="dt"></h3><div id="dsub"></div></div><div id="df"></div><div class="row"><button onclick="$('#dlg').close()">Annuler</button><button class="pri" onclick="ok()">Enregistrer</button></div></dialog>
 <script>
 if(top!==self){try{top.location=self.location.href}catch(e){document.documentElement.innerHTML='';throw 0}}
-const APPV='9.33',MOB=()=>matchMedia('(max-width:700px)').matches,K='ptua_v3',$=s=>document.querySelector(s),day=864e5,today=new Date(new Date().toDateString());
+const APPV='9.34',MOB=()=>matchMedia('(max-width:700px)').matches,K='ptua_v3',$=s=>document.querySelector(s),day=864e5,today=new Date(new Date().toDateString());
 try{const av=document.getElementById('av');if(av)av.textContent='v'+APPV}catch(e){}
 // ===== v8.7 — Moniteur d’activité : métadonnées uniquement (heure, serveur, taille), jamais le contenu des données =====
 const MON={net:[],ev:[],t0:Date.now(),sent:0,recv:0,hosts:{}};
@@ -410,7 +410,7 @@ const AVOBJ=['Augmentation du montant / de la masse des travaux','Diminution du 
  mchips=v=>{const a=mvals(v);return a.length?`<span class="mcs">${a.map(x=>`<span class="mc">${esc(x)}</span>`).join('')}</span>`:''};
 const S={
 marches:{t:'Marché',f:[['titulaire','Titulaire'],['num','N° marché'],['objet','Objet'],['montant','Montant (FCFA)','number'],['debut','Démarrage','date'],['delaiM','Délai (mois)','number'],['delai','Délai (jours) — s’ajoute aux mois','number'],['reception','Date de réception','date'],['garmois','Délai de garantie (mois)','number'],['fin_garantie','Fin du délai de garantie / réception définitive','date'],['taux','Pénalité (‰ / jour)','number'],['plafond','Plafond pénalités (%)','number'],['doc','Référence document / lien']]},
-garanties:{t:'Garantie',f:[['marche','Marché','ref'],['type','Type','sel',['Avance de démarrage','Bonne exécution','Retenue de garantie','Soumission','Performance environnementale et sociale']],['organisme','Organisme garant'],['montant','Montant (FCFA)','number'],['emission','Date d’émission','date'],['echeance','Date d’échéance (si fixée)','date'],['statut','Statut','sel',['Émise','Active','Expirée','Mainlevée obtenue']],['evt','Événement marquant la fin de la garantie'],['fin_ev','Événement de fin survenu','sel',['—','Remboursement intégral de l’avance de démarrage','PV de réception provisoire','PV de réception définitive','Mainlevée du Bénéficiaire']],['fin_date','Date de l’événement de fin','date'],['mainlevee','Date de mainlevée','date'],['doc','Référence document / lien']]},
+garanties:{t:'Garantie',f:[['marche','Marché','ref'],['type','Type','sel',['Avance de démarrage','Bonne exécution','Retenue de garantie','Parfait achèvement','Soumission','Performance environnementale et sociale']],['organisme','Organisme garant'],['montant','Montant (FCFA)','number'],['emission','Date d’émission','date'],['echeance','Date d’échéance (si fixée)','date'],['statut','Statut','sel',['Émise','Active','Expirée','Mainlevée obtenue']],['evt','Événement marquant la fin de la garantie'],['fin_ev','Événement de fin survenu','sel',['—','Remboursement intégral de l’avance de démarrage','PV de réception provisoire','PV de réception définitive','Mainlevée du Bénéficiaire']],['fin_date','Date de l’événement de fin','date'],['mainlevee','Date de mainlevée','date'],['doc','Référence document / lien']]},
 os:{t:'Ordre de service',f:[['marche','Marché','ref'],['num','N° OS'],['type','Type','sel',['Démarrage','Arrêt','Reprise','Prolongation','Autre']],['date','Date — à compter du','date'],['dureeM','Durée (mois)','number'],['jours','Durée (jours) — s’ajoute aux mois','number'],['note','Observation']]},
 avenants:{t:'Avenant',f:[['marche','Marché','ref'],['num','N° avenant'],['date','Date de signature','date'],['objets','Objet(s) de l’avenant','multi',AVOBJ],['objet','Précisions sur l’objet','area'],['montant','Variation de montant (FCFA)','number'],['delaiM','Délai supplémentaire (mois)','number'],['delai','Délai supplémentaire (jours) — s’ajoute aux mois','number']]},
 assurances:{t:'Assurance',f:[['marche','Marché','ref'],['type','Type d’assurance','sel',['Tous risques chantier (TRC)','Responsabilité civile (RC)','Garantie décennale','Accidents du travail','Multirisque matériel / engins','Transport des marchandises','Autre']],['assureur','Compagnie d’assurance'],['police','N° de police'],['assure','Assuré / souscripteur'],['montant','Capital / montant assuré (FCFA)','number'],['prime','Prime (FCFA)','number'],['effet','Date d’effet','date'],['echeance','Date d’échéance','date'],['statut','Statut','sel',['Active','En attente de justificatif','Expirée','Résiliée']],['note','Observation'],['doc','Référence document / lien']]},
@@ -1752,6 +1752,7 @@ function cfGar(m){const out=[],P=RF().p,r=calc(m),M=r?r.M:+m.montant||0,gs=db.ga
  if(by('Soumission').some(g=>['Émise','Active'].includes(g.statut))&&gs.some(g=>g.type=='Bonne exécution'))out.push(['info','Garantie de soumission encore active alors que la garantie de bonne exécution est fournie : demander sa mainlevée.']);
  if(m.reception&&by('Bonne exécution').some(g=>['Émise','Active'].includes(g.statut)&&!endedG(g))){const j=diff(today,D(m.reception));if(j>P.mlGbe)out.push(['warn','Mainlevée de la garantie de bonne exécution due : '+(j-P.mlGbe)+' jour(s) de retard après la réception provisoire.'])}
  resLate(m.id).forEach(r=>out.push(['warn','Réserve non levée en retard de '+(-diff(resEch(r),today))+' jour(s) : '+(r.objet||r.type||'réserve')+'.']));
+ if(by('Parfait achèvement').some(g=>['Émise','Active'].includes(g.statut)&&!endedG(g))&&((m.fin_garantie&&D(m.fin_garantie)<=today)||(recDef(m)&&recDef(m).j<0)))out.push(['warn','Garantie de parfait achèvement toujours active alors que la réception définitive est prononcée ou dépassée : demander la mainlevée.']);
  {const x=recDef(m);if(x&&x.j<0)out.push(['warn','Réception définitive attendue depuis '+(-x.j)+' jour(s) : retenue de garantie et mainlevées à traiter.']);else if(m.reception&&!m.fin_garantie&&!(+m.garmois>0))out.push(['info','Réception provisoire enregistrée : renseigner le délai de garantie (mois) pour suivre la réception définitive.'])}
  if(!gs.length)out.push(['info','Aucune garantie enregistrée pour ce marché.']);
  return out}
@@ -2119,7 +2120,7 @@ function anUI(m){const px=anPx(m),pols=db.assurances.filter(a=>a.marche==m.id).s
 // aux exigences du marché (CCAP / DAO). À défaut d’exigence saisie, le référentiel de l’application s’applique (guide ARCOP §4.4, §5.4, §5.8 ; Code des marchés publics art. 97 à 101 et 129 à 131).
 // Aide à la décision : l’agrément de l’organisme garant et l’authenticité de la garantie restent à confirmer par l’utilisateur (cases à cocher), le DAO et le CCAP prévalent.
 var GAR={},GAP='';
-const GT=['Bonne exécution','Avance de démarrage','Retenue de garantie','Soumission','Performance environnementale et sociale'];
+const GT=['Bonne exécution','Avance de démarrage','Retenue de garantie','Soumission','Performance environnementale et sociale','Parfait achèvement'];
 const GSRC='Modèle de garantie du DAO (à confirmer au DAO)';
 // clauses vérifiées dans le texte du document (sans accents ni majuscules)
 const GCL=[
@@ -2137,7 +2138,8 @@ const GCL=[
 // événement qui met fin à la garantie, selon le type (clauses de fin de l’application)
 const GEV={'Bonne exécution':{l:'Libération au procès-verbal de réception provisoire ou par mainlevée du bénéficiaire',re:/reception provisoire/,alt:/reception definitive/,s:'Guide ARCOP §4.4 ; Code des marchés publics art. 99'},
  'Avance de démarrage':{l:'Libération au remboursement intégral de l’avance ou par mainlevée du bénéficiaire',re:/(rembours|restitu)\w*[^.\n]{0,50}avance|avance[^.\n]{0,50}(rembours|restitu)/,alt:null,s:'Guide ARCOP §5.4 ; Code des marchés publics art. 101'},
- 'Retenue de garantie':{l:'Libération au procès-verbal de réception définitive ou par mainlevée du bénéficiaire',re:/reception definitive/,alt:/reception provisoire/,s:'Guide ARCOP §5.8 ; Code des marchés publics art. 98'}};
+ 'Retenue de garantie':{l:'Libération au procès-verbal de réception définitive ou par mainlevée du bénéficiaire',re:/reception definitive/,alt:/reception provisoire/,s:'Guide ARCOP §5.8 ; Code des marchés publics art. 98'},
+ 'Parfait achèvement':{l:'Libération au procès-verbal de réception définitive (fin du délai de garantie) ou par mainlevée du bénéficiaire',re:/reception definitive|(expiration|fin|terme|issue)\s+du\s+delai\s+de\s+garantie/,alt:/reception provisoire/,s:'CCAG / CCAP du marché (délai de garantie)'}};
 const GKNOWN=[['NSIA Banque',/nsia banque/],['Société Générale Côte d’Ivoire',/societe generale|\bsgci\b|\bsgbci\b/],['BICICI (BNP Paribas)',/bicici|bnp paribas/],['Ecobank Côte d’Ivoire',/ecobank/],['Bank of Africa (BOA)',/bank of africa|\bboa\b/],['Banque Atlantique',/banque atlantique/],['Société Ivoirienne de Banque (SIB)',/societe ivoirienne de banque|\bsib\b/],['Standard Chartered',/standard chartered/],['Stanbic Bank',/stanbic/],['Orabank',/orabank/],['Coris Bank International',/coris bank/],['Bridge Bank Group',/bridge bank/],['Afriland First Bank',/afriland/],['United Bank for Africa (UBA)',/\buba\b|united bank for africa/],['BGFIBank',/bgfi/],['Banque Nationale d’Investissement (BNI)',/banque nationale d'investissement|\bbni\b/],['Versus Bank',/versus bank/],['Citibank',/citibank/],['Banque de l’Habitat (BHCI)',/banque de l'habitat|\bbhci\b/],['Access Bank',/access bank/],...ANKNOWN];
 
 // ===== v9.20 — Liste officielle 2026 des sociétés d’assurances agréées (communiqué du Ministre des Finances et du Budget, DGTCP, 21 janvier 2026) =====
@@ -2306,7 +2308,7 @@ function coh(){const o=[],A=['Émise','Active'],P=RF().p,yr=today.getFullYear();
   const fe=g.fin_ev&&g.fin_ev!='—';
   if(fe&&A.includes(g.statut))add('warn','garanties',g,'Événement de fin survenu (« '+g.fin_ev+' ») mais garantie encore « '+g.statut+' ».','Mettre à jour le statut ou demander la mainlevée.');
   if(g.fin_date&&!fe)add('warn','garanties',g,'Date de l’événement de fin renseignée sans événement.','Choisir l’événement de fin.');
-  const OKE={'Avance de démarrage':['Remboursement intégral de l’avance de démarrage'],'Bonne exécution':['PV de réception provisoire'],'Retenue de garantie':['PV de réception définitive']}[g.type];
+  const OKE={'Avance de démarrage':['Remboursement intégral de l’avance de démarrage'],'Bonne exécution':['PV de réception provisoire'],'Retenue de garantie':['PV de réception définitive'],'Parfait achèvement':['PV de réception définitive']}[g.type];
   if(fe&&g.fin_ev!='Mainlevée du Bénéficiaire'&&OKE&&!OKE.includes(g.fin_ev))add('warn','garanties',g,'Événement de fin « '+g.fin_ev+' » incohérent avec une garantie de '+g.type.toLowerCase()+' (attendu : '+OKE[0]+' ou mainlevée du Bénéficiaire).','Corriger l’événement de fin.');
   if(g.fin_ev=='PV de réception provisoire'&&m.reception&&g.fin_date&&g.fin_date!=m.reception)add('warn','garanties',g,'Fin de garantie au '+fd(g.fin_date)+' alors que le PV de réception du marché est du '+fd(m.reception)+'.','Aligner les dates.');
   if(g.type=='Soumission'&&act&&m.notif)add('info','garanties',g,'Garantie de soumission encore active alors que le marché est notifié : la mainlevée est due après notification et constitution de la garantie de bonne exécution.','Demander la mainlevée de la garantie de soumission.');
@@ -2386,12 +2388,13 @@ function entView(){const e=entList().find(x=>x.k==entCur);if(!e){entCur='';retur
   <div class="cg">${e.ms.slice().sort((a,b)=>String(a.num||'').localeCompare(String(b.num||''),'fr',{numeric:true})).map(m=>entMc(m,C)).join('')}</div></td></tr>`}
 const entRows=()=>entCur?entView():entCards();
 // ===== fin v9.23 =====
-const GKW={'Bonne exécution':/bonne execution/,'Avance de démarrage':/avance de demarrage|restitution d'avance|garantie d'avance|avance forfaitaire|avance facultative/,'Retenue de garantie':/retenue de garantie|caution de remplacement/,'Soumission':/soumission/,'Performance environnementale et sociale':/performance environnementale|environnementale et sociale/};
+const GKW={'Bonne exécution':/bonne execution/,'Avance de démarrage':/avance de demarrage|restitution d'avance|garantie d'avance|avance forfaitaire|avance facultative/,'Retenue de garantie':/retenue de garantie|caution de remplacement/,'Soumission':/soumission/,'Performance environnementale et sociale':/performance environnementale|environnementale et sociale/,'Parfait achèvement':/parfait achevement/};
 // exigences par défaut = référentiel de l’application (modifiable au CCAP de chaque marché)
 function gaCfgDef(t){const P=RF().p,c={r:1,pmin:0,pmax:0,cm:'',cv:0,em:0,vf:'',vp:0,c:['ben','tit','id','irr','pd','dur']};
  if(t=='Bonne exécution'){c.pmin=P.gbe[0];c.pmax=P.gbe[1];c.em=21;c.vf='rp';c.c=['ben','tit','id','irr','pd','ev','mo','dur']}
  else if(t=='Avance de démarrage'){c.cm='a';c.cv=100;c.c=['ben','tit','id','irr','pd','ev','mo','dur']}
  else if(t=='Retenue de garantie'){c.pmax=P.ret[1];c.vf='rd';c.c=['ben','tit','id','irr','pd','ev','dur']}
+  else if(t=='Parfait achèvement'){c.vf='rd';c.c=['ben','tit','id','irr','pd','ev','dur']}
  return c}
 // toute valeur lue (stockée ou synchronisée) est ramenée à des types sûrs
 function gaNorm(c){c=c&&typeof c=='object'?c:{};const n=x=>{x=+x;return isFinite(x)&&x>0?x:0};
@@ -2419,7 +2422,7 @@ function gaCcap(mid){const m=mk(mid);if(!m)return;const px=gaPx(m),raw=String(px
   if((x=/(\d{1,3})\s*mois\s*(apres|suivant|a compter)/.exec(s))){c.vp=Math.min(240,+x[1]);found.push('+ '+c.vp+' mois')}
   for(const it of GCL)if(it.re&&it.re.test(s)&&!c.c.includes(it.k)){c.c.push(it.k);found.push(it.l)}
   px.t[t]=c;res.push(t+' : '+(found.length?found.join(' ; '):'aucune précision trouvée (référentiel conservé)'))});
- if(!res.length)return alert('Aucune garantie reconnue dans ce texte (bonne exécution, avance, retenue de garantie, soumission, performance environnementale et sociale). Saisissez les exigences à la main.');
+ if(!res.length)return alert('Aucune garantie reconnue dans ce texte (bonne exécution, avance, retenue de garantie, parfait achèvement, soumission, performance environnementale et sociale). Saisissez les exigences à la main.');
  gaSavePx(m,px);alert('Exigences lues dans le texte (à vérifier avec le CCAP) :\n\n'+res.join('\n\n'))}
 // valeurs repérées dans le document (propositions : jamais appliquées sans l’accord de l’utilisateur)
 function gaDetect(raw){const N=anN(raw),o={},NUM='(\\d{1,3}(?:[ .]\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?)\\s*(milliards?|millions?)?';let m;
@@ -2448,7 +2451,7 @@ function gaNeed(m,vf,vp){const r=calc(m);let d=null,fb='';
 function gaRun(g,m,text,info){const t=GT.includes(g.type)?g.type:'',px=gaPx(m),cf=t?gaNorm(gaCfg(px,t)):null,def=t?gaIsDef(px,t):true,st=gaState(g),C=[],raw=String(text||''),N=anN(raw),lines=raw?anLines(raw):[],has=raw.replace(/\s/g,'').length>=60,det=has?gaDetect(raw):{};
  const r=calc(m),P=RF().p,M=r?r.M:(+m.montant||0)+db.avenants.filter(v=>v.marche==m.id).reduce((s,v)=>s+(+v.montant||0),0),SRC=def?'Référentiel de l’application (CCAP non saisi)':'CCAP/DAO du marché (exigence saisie)';
  const add=(gr,l,ex,co,v,why,src,act,evid)=>C.push({g:gr,l,ex,co,v,why:why||'',src:src||SRC,act:act||'',ev:evid||''});
- if(!t)return{k:'',C:[],verdict:'chk',cnt:{ok:0,ko:0,chk:0,na:0},det,has,note:'Ce type de garantie n’a pas d’exigence associée : modifiez la fiche pour choisir un type (bonne exécution, avance de démarrage, retenue de garantie, soumission ou performance environnementale et sociale).'};
+ if(!t)return{k:'',C:[],verdict:'chk',cnt:{ok:0,ko:0,chk:0,na:0},det,has,note:'Ce type de garantie n’a pas d’exigence associée : modifiez la fiche pour choisir un type (bonne exécution, avance de démarrage, retenue de garantie, parfait achèvement, soumission ou performance environnementale et sociale).'};
  if(!cf.r)add('Garantie','Garantie exigée par le marché','Non exigée','Garantie fournie','na','Le marché n’exige pas ce type de garantie (selon les exigences saisies).');
  // 1. validité
  if(endedG(g)||g.statut=='Mainlevée obtenue')add('Validité','Garantie en cours de validité','En vigueur','Garantie levée ou terminée'+(g.fin_ev&&g.fin_ev!='—'?' ('+g.fin_ev+')':''),'na','La garantie est terminée ou a fait l’objet d’une mainlevée : le contrôle de validité n’a plus d’objet.','Code des marchés publics art. 99','');
@@ -2605,7 +2608,7 @@ function gaUI(m){const px=gaPx(m),L=db.garanties.filter(g=>g.marche==m.id).sort(
   ${GT.map((t,i)=>gaFormType(m,px,i)).join('')}</details>
  ${agrCard()}`}
 applyAll();
-const EVT={'Avance de démarrage':'Expire à l’issue du remboursement intégral de l’avance de démarrage consentie à l’entrepreneur, ou par la mainlevée donnée par le Bénéficiaire.','Bonne exécution':'Expire à la date d’établissement du procès-verbal de réception provisoire des travaux, ou par la mainlevée donnée au Bénéficiaire.','Retenue de garantie':'Expire à la date d’établissement du procès-verbal de réception définitive des travaux, ou par la mainlevée donnée par le Bénéficiaire.'};
+const EVT={'Avance de démarrage':'Expire à l’issue du remboursement intégral de l’avance de démarrage consentie à l’entrepreneur, ou par la mainlevée donnée par le Bénéficiaire.','Bonne exécution':'Expire à la date d’établissement du procès-verbal de réception provisoire des travaux, ou par la mainlevée donnée au Bénéficiaire.','Retenue de garantie':'Expire à la date d’établissement du procès-verbal de réception définitive des travaux, ou par la mainlevée donnée par le Bénéficiaire.','Parfait achèvement':'Expire à la date d’établissement du procès-verbal de réception définitive des travaux (fin du délai de garantie), ou par la mainlevée donnée par le Bénéficiaire.'};
 const endedG=g=>g.fin_ev&&g.fin_ev!='—'&&g.fin_date&&D(g.fin_date)<=today;
 const SK='ptua_snaps',snaps=()=>{if(ENC)return SN;try{return JSON.parse(localStorage.getItem(SK))||[]}catch(e){return[]}};
 function setSnaps(a){if(ENC){SN=a;persist();return}try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){try{localStorage.setItem(SK,JSON.stringify(a.slice(0,3)))}catch(e2){}}}
@@ -2705,7 +2708,7 @@ const lh=(e,x)=>{if(sk!='@az')return '';const c=ltr(e,x);if(c==LL)return '';LL=c
 let pi=0,pd='all';
 const DK={all:['cover','synth','gstat','gech','couv','assu','gantt','os','att','act'],a:['cover','assu','att','act'],g:['cover','synth','gstat','gech','couv','att','act'],m:['cover','synth','gantt','couv','att','act'],o:['cover','os','att','act']};
 const fm=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',',')+' Md':n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' M':fmt(n);
-const CS={Active:'#10b981',Émise:'#3b82f6',Échue:'#ef4444',Expirée:'#f59e0b','Mainlevée obtenue':'#14b8a6',Terminée:'#8b5cf6'},TC={'Avance de démarrage':'#6366f1','Bonne exécution':'#0ea5e9','Retenue de garantie':'#f59e0b',Soumission:'#ec4899','Performance environnementale et sociale':'#16a34a'},OC={Démarrage:'#10b981',Arrêt:'#ef4444',Reprise:'#3b82f6',Prolongation:'#f59e0b',Autre:'#94a3b8'};
+const CS={Active:'#10b981',Émise:'#3b82f6',Échue:'#ef4444',Expirée:'#f59e0b','Mainlevée obtenue':'#14b8a6',Terminée:'#8b5cf6'},TC={'Avance de démarrage':'#6366f1','Bonne exécution':'#0ea5e9','Retenue de garantie':'#f59e0b','Parfait achèvement':'#a855f7',Soumission:'#ec4899','Performance environnementale et sociale':'#16a34a'},OC={Démarrage:'#10b981',Arrêt:'#ef4444',Reprise:'#3b82f6',Prolongation:'#f59e0b',Autre:'#94a3b8'};
 const nm=m=>(m.titulaire?m.titulaire+' · ':'')+m.num;
 function donut(it,c1,c2){it=it.filter(x=>x.v>0);const T=it.reduce((t,x)=>t+x.v,0);if(!T)return '<div class="e">Aucune donnée</div>';let a=0;
  const sp=it.map(x=>{const b=a;a+=x.v/T*100;return `${x.c} ${b}% ${a}%`}).join(',');
