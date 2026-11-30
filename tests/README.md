@@ -50,3 +50,4 @@ bash tests/run_all.sh
 | t42.py | marchés regroupés par entreprise : regroupement des variantes d'écriture, fiche entreprise, nouveau marché prérempli, liens garanties/assurances, recherche, bascule liste, anti-XSS |
 
 À lancer après chaque modification, avant de publier.
+| t40.py | avenants à objets multiples : cases à cocher, précisions, ancien objet conservé, étiquettes dans la liste, contrôles de conformité, recherche (PC et iPhone) |

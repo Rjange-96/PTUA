@@ -1,41 +1,56 @@
-# v9.20 — liste officielle 2026 des organismes habilités à délivrer des cautionnements : contrôle automatique de l'organisme garant
+# v9.30 — Avenants à objets multiples : cases à cocher, précisions, ancien objet conservé, contrôles de conformité
 from playwright.sync_api import sync_playwright
 def P(*a):print(*a,flush=True)
 errs=[]
 with sync_playwright() as p:
   b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
-  c=b.new_context(viewport={'width':393,'height':852},is_mobile=True,has_touch=True);pg=c.new_page();pg.set_default_timeout(20000)
-  pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text));pg.on('dialog',lambda d:d.accept())
-  pg.goto('http://localhost:8765/');pg.wait_for_timeout(2500)
-  pg.evaluate("""db.marches.push({id:'m1',titulaire:'SOGEA SATOM',num:'2026-0001',objet:'Traversée d’Adjamé',montant:'1000000000',debut:'2026-03-01',delaiM:'18',notif:'2026-01-10'});
-   const O=['SERENITY SA','SUNU Assurances IARD','NSIA Banque','NSIA','Société Inconnue SA','<img src=x onerror=window.__x=1>',''];
-   O.forEach((o,i)=>db.garanties.push({id:'g'+i,marche:'m1',type:'Bonne exécution',organisme:o,montant:'40000000',emission:'2026-01-25',echeance:'2027-12-31',statut:'Active'}));
-   save();go('conf')""");pg.wait_for_timeout(600)
-  P('carte liste 2026 présente :','Liste officielle 2026 des organismes habilités' in pg.inner_text('#v'))
-  res={}
-  for i in range(7):
-    pg.evaluate(f"GAP='g{i}';render()");pg.evaluate(f"gaGo('g{i}')");pg.wait_for_function(f"GAR.g{i}!=null",timeout=20000)
-    res[i]=pg.evaluate(f"(()=>{{const c=GAR.g{i}.C.find(c=>c.l.startsWith('Organisme habilité'));return c?c.v+'|'+c.co:''}})()")
-    P(' ',i,res[i][:150])
-  P('assureur habilité (Serenity) : conforme :',res[0].startswith('ok|') and 'cautionnements' in res[0])
-  P('assureur non habilité (SUNU IARD) : NON CONFORME :',res[1].startswith('ko|') and 'ne figure pas' in res[1])
-  P('banque : à vérifier :',res[2].startswith('chk|') and 'banque' in res[2])
-  P('nom ambigu (NSIA) : à vérifier :',res[3].startswith('chk|'))
-  P('organisme inconnu : à vérifier :',res[4].startswith('chk|') and 'non retrouvé' in res[4])
-  P('organisme piégé : à vérifier, aucun script :',res[5].startswith('chk|') and pg.evaluate("window.__x")is None)
-  P('organisme vide : à vérifier :',res[6].startswith('chk|'))
-  # la décision de l'utilisateur reste possible sur un assureur non habilité, et la case agrément n'efface pas le constat
-  pg.evaluate("gaSetS('g1','ag',true)");pg.evaluate("GAP='g1';render()");pg.evaluate("gaGo('g1')");pg.wait_for_function("GAR.g1!=null");pg.wait_for_timeout(300)
-  P('case cochée : le non habilité reste signalé :',pg.evaluate("GAR.g1.C.find(c=>c.l.startsWith('Organisme habilité')).v")=='ko')
-  P('verdict global non conforme :',pg.evaluate("GAR.g1.verdict")=='ko')
-  # pastille dans la fiche
-  pg.evaluate("GAP='g0';render()");P('pastille ✅ pour Serenity :','Habilité aux cautionnements' in pg.inner_text('#v'))
-  pg.evaluate("GAP='g1';render()");P('pastille ❌ pour SUNU :','Non habilité aux cautionnements' in pg.inner_text('#v'))
-  # vérificateur libre
-  pg.evaluate("agrQ('La Loyale')");P('vérificateur : La Loyale habilitée :','Habilitée' in pg.text_content('#agrR'))
-  pg.evaluate("agrQ('AXA')");P('vérificateur : AXA non habilitée :','NON habilitée' in pg.text_content('#agrR'))
-  P('13 sociétés dans la liste des cautionnements :',pg.evaluate("AGR.E.filter(e=>e[3].includes('c')).length")==13)
-  # liste périmée : bascule en « à vérifier »
-  pg.evaluate("AGR.annee=2020");pg.evaluate("gaGo('g0')");pg.wait_for_function("GAR.g0!=null");pg.wait_for_timeout(300)
-  P('liste d\'une année passée : à vérifier :',pg.evaluate("GAR.g0.C.find(c=>c.l.startsWith('Organisme habilité')).v")=='chk')
-  P('erreurs :',errs)
+  for W,H,nom in [(1280,900,'pc'),(390,844,'iphone')]:
+    pg=b.new_page(viewport={'width':W,'height':H});pg.set_default_timeout(15000)
+    pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text));pg.on('dialog',lambda d:d.accept())
+    pg.goto('http://localhost:8765/');pg.wait_for_timeout(2300)
+    pg.evaluate("setTimeout(pinMenu,0)");pg.wait_for_timeout(300)
+    pg.fill('#cd input[name=a]','Test#Avenant2026');pg.fill('#cd input[name=b]','Test#Avenant2026');pg.click('#cd .pri');pg.wait_for_timeout(2500)
+    pg.evaluate("""db.marches.push({id:'m1',num:'2026-0099',titulaire:'CRBC',objet:'Pont',montant:'1000000000',debut:'2026-01-01',delai:'300',notif:'2025-12-15'});
+      db.avenants.push({id:'a0',marche:'m1',num:'Avenant 0',date:'2026-02-01',objet:'Ancien objet en texte libre',montant:'0'});
+      save();render();0""")
+    # 1) nouvel avenant : liste à cocher
+    pg.evaluate("go('avenants');edit('avenants')");pg.wait_for_timeout(300)
+    n=pg.locator('#df fieldset.mo input[type=checkbox]').count()
+    P(nom,'cases à cocher affichées :',n==16,'(',n,')')
+    pg.select_option('#df select[name=marche]','m1');pg.fill('#df [name=num]','Avenant 1')
+    pg.check('#df fieldset.mo input[value="Augmentation du montant / de la masse des travaux"]')
+    pg.check('#df fieldset.mo input[value="Prolongation du délai d’exécution"]')
+    pg.check('#df fieldset.mo input[value="Travaux ou prestations complémentaires"]')
+    P(nom,'aide contextuelle :',pg.inner_text('#df .moh'))
+    pg.fill('#df [name=objet]','Drainage supplémentaire PK 12')
+    pg.fill('#df [name=montant]','150000000');pg.fill('#df [name=delai]','60')
+    pg.screenshot(path=f'/tmp/av_form_{nom}.png',full_page=False)
+    pg.evaluate("ok()");pg.wait_for_timeout(300)
+    a=pg.evaluate("db.avenants.find(x=>x.num=='Avenant 1')")
+    P(nom,'objets enregistrés :',a['objets']=='Augmentation du montant / de la masse des travaux ; Travaux ou prestations complémentaires ; Prolongation du délai d’exécution',repr(a['objets']))
+    P(nom,'précisions enregistrées :',a['objet']=='Drainage supplémentaire PK 12')
+    P(nom,'montant marché avec avenant :',pg.evaluate("calc(db.marches[0]).M")==1150000000)
+    # 2) réouverture : cases recochées
+    pg.evaluate(f"edit('avenants','{a['id']}')");pg.wait_for_timeout(200)
+    P(nom,'réouverture, 3 cases cochées :',pg.locator('#df fieldset.mo input:checked').count()==3)
+    pg.uncheck('#df fieldset.mo input[value="Travaux ou prestations complémentaires"]');pg.evaluate("ok()");pg.wait_for_timeout(200)
+    P(nom,'décocher puis enregistrer :',pg.evaluate("db.avenants.find(x=>x.num=='Avenant 1').objets").count(';')==1)
+    # 3) ancien avenant : texte conservé en précisions
+    pg.evaluate("edit('avenants','a0')");pg.wait_for_timeout(200)
+    P(nom,'ancien objet dans précisions :',pg.input_value('#df [name=objet]')=='Ancien objet en texte libre',', aucune case cochée :',pg.locator('#df fieldset.mo input:checked').count()==0)
+    pg.evaluate("$('#dlg').close()")
+    # 4) liste : étiquettes
+    pg.evaluate("go('avenants')");pg.wait_for_timeout(300)
+    P(nom,'étiquettes dans la liste :',pg.locator('.mc').count()>=2)
+    pg.screenshot(path=f'/tmp/av_liste_{nom}.png',full_page=False)
+    # 5) contrôles de conformité
+    pg.evaluate("""db.avenants.push({id:'a2',marche:'m1',num:'Avenant 2',date:'2026-03-01',objets:'Diminution du montant / de la masse des travaux ; Autre (préciser ci-dessous)',montant:'5000000'},
+       {id:'a3',marche:'m1',num:'Avenant 3',date:'2026-04-01',objets:'Prolongation du délai d’exécution'});save();0""")
+    t=pg.evaluate("JSON.stringify(coh().filter(x=>x.ent=='avenants'))")
+    P(nom,'contrôle signe diminution :','Diminution du montant' in t,'| Autre sans précision :','« Autre »' in t,'| prolongation sans délai :','Prolongation du délai cochée' in t)
+    # 6) recherche
+    pg.evaluate("go('search');gq='drainage';sRes()");pg.wait_for_timeout(200)
+    P(nom,'recherche trouve l’avenant :','Avenant 1' in pg.inner_text('#sr'))
+    pg.close()
+  P('erreurs :',errs[:5])
+  b.close()

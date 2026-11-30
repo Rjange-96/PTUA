@@ -1,9 +1,10 @@
 {
- "version": "9.29",
- "date": "2026-11-18",
- "importance": "securite",
+ "version": "9.30",
+ "date": "2026-11-30",
+ "importance": "normale",
  "notes": [
-  "Codes d’accès : un nouveau code trop faible est désormais refusé (chiffres seuls : 12 minimum ; sinon mélange de lettres, chiffres et symboles, ou phrase de 16 caractères). Si votre code actuel est faible, un rappel apparaît sur l’accueil.",
-  "Serveur : la création de nouveaux espaces de synchronisation est fermée par sécurité (les espaces existants ne changent pas)."
+  "Avenants : un même avenant peut désormais avoir plusieurs objets. Cochez tout ce qui s’applique (montant, délai, travaux complémentaires, prix nouveaux, changement de titulaire…), puis détaillez dans le nouveau champ « Précisions sur l’objet ».",
+  "Les avenants déjà enregistrés sont conservés : leur ancien objet apparaît dans « Précisions sur l’objet ».",
+  "Conformité : nouveaux contrôles sur les avenants (objet financier sans montant, prolongation sans délai, signe du montant incohérent, objet « Autre » sans précision)."
  ]
 }
