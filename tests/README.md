@@ -55,3 +55,4 @@ bash tests/run_all.sh
 | t47.py | garanties intégrées à la fiche marché : section (total, taux de bonne exécution, échues), ajout sans perte de la fiche, retour au marché, modifier/annuler, suppression, analyse, nouveau marché, onglet conservé (PC et iPhone) |
 
 À lancer après chaque modification, avant de publier.
+| t48.py | tableau de bord « Cockpit » : bandeau d’accueil, indice de santé, priorités cliquables, avancement des marchés, frise 90 jours, barres d’avancement dans la liste des marchés (PC et iPhone) |

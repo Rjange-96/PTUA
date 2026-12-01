@@ -1,10 +1,11 @@
 {
- "version": "9.35",
- "date": "2026-11-30",
+ "version": "9.36",
+ "date": "2026-12-01",
  "importance": "normale",
  "notes": [
-  "Garanties intégrées à la fiche marché : nouvelle section « 🛡️ Garanties » avec le total des garanties actives, le taux de bonne exécution, la prochaine échéance et les garanties échues.",
-  "Chaque garantie y apparaît avec son état (jours restants, échue, terminée) et les boutons Modifier, Documents, Analyser et Supprimer. « ＋ Ajouter une garantie » enregistre d’abord le marché, puis vous y ramène.",
-  "Bouton 🛡️ dans la liste des marchés et dans les fiches entreprise. L’onglet Garanties reste disponible pour la vue d’ensemble de tous les marchés."
+  "Nouveau tableau de bord « Cockpit » : bandeau d’accueil avec le résumé du jour, l’indice de santé du portefeuille (sur 100) et des boutons rapides ＋ Marché, ＋ Garantie, ＋ OS.",
+  "« À traiter en priorité » regroupe en une seule liste les garanties et assurances proches de l’échéance ou échues, les marchés en retard et les réserves ; un clic ouvre la fiche.",
+  "Avancement des marchés (part du délai consommée, en couleur si retard) et frise des 90 prochains jours. Cartes de chiffres cliquables.",
+  "Liste des marchés : barre d’avancement par marché, montants abrégés lisibles (ex. 98,00 Md FCFA), badges qui ne se coupent plus. En-tête plus compact sur iPhone."
  ]
 }
