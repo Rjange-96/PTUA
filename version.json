@@ -1,12 +1,10 @@
 {
- "version": "9.39",
+ "version": "9.40",
  "date": "2026-12-02",
  "importance": "normale",
  "notes": [
-  "✉️ Vos propres modèles Word pour les demandes d’authentification et de prolongation de délai : à l’ajout, indiquez l’usage du modèle ; il est ensuite utilisé automatiquement par les boutons « 🔏 Demander l’authentification » et « ⏳ Prolongation » de chaque garantie.",
-  "🪄 Conversion automatique : chargez un courrier que vous avez déjà rédigé pour une garantie réelle ; l’application y repère le n° de marché, le titulaire, l’organisme, le n° de la garantie, les montants et les dates, et les transforme en champs remplis pour toutes les autres garanties, en gardant votre mise en page.",
-  "🔏 Suivi de l’authentification de chaque garantie (demandée, en attente, authentique, non authentique) : liste « Authentifications » dans l’onglet Garanties, relance après 15 jours sans réponse, alerte immédiate si une garantie est déclarée non authentique. Nouveau champ « N° de la garantie ».",
-  "⏳ Prolongation : date d’échéance proposée automatiquement pour couvrir la fin du marché, demande datée et suivie.",
-  "🔎 Recherche de dossiers : tapez un n°, un titulaire, un organisme, un mot de l’objet, un n° de garantie ou le nom d’un fichier joint ; le dossier du marché remonte avec tout ce qui s’y rattache. Recherche tolérante aux fautes de frappe et aux n° tapés sans tiret, accessible dès l’accueil."
+  "🛡️ Un modèle de courrier pour chaque type de garantie : à l’ajout d’un modèle d’authentification ou de prolongation, choisissez le type de garantie concerné (soumission, avance de démarrage, bonne exécution, performance environnementale et sociale, retenue de garantie, parfait achèvement) ou « tous les types ».",
+  "Nouveau tableau « Modèle par type de garantie » (dans Mes modèles et dans Authentifications) : pour chaque type, choisissez le modèle d’authentification et le modèle de prolongation, ou le courrier intégré. Les boutons de chaque garantie utilisent automatiquement le modèle de son type.",
+  "Nouveaux champs pour vos modèles : {{evenement_fin}} (fin propre au type de garantie), {{taux_garantie}} (% du marché), {{montant_avance}}. Le courrier intégré d’authentification précise l’objet de chaque type de garantie."
  ]
 }

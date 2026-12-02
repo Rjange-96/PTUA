@@ -29,7 +29,7 @@ with sync_playwright() as p:
     # --- ajout du modèle avec conversion automatique
     E("tplList()");pg.wait_for_timeout(200)
     pg.set_input_files('#tpf',tmp);pg.wait_for_timeout(700)
-    pick(pg,'Demande d’authentification');pick(pg,'Oui, repérer');pg.locator('#cd button',has_text='Bonne exécution').first.click();pg.wait_for_timeout(1500)
+    pick(pg,'Demande d’authentification');pick(pg,'Tous les types');pick(pg,'Oui, repérer');pg.locator('#cd button',has_text='Bonne exécution').first.click();pg.wait_for_timeout(1500)
     t=E("db.tpl&&db.tpl[0]")
     chk(nom+' modèle enregistré comme « Demande d’authentification » des garanties',bool(t) and t['k']=='auth' and t['ent']=='garanties')
     chk(nom+' données repérées automatiquement (organisme, montant, n°, marché, titulaire, dates)',all(k in (al[-1] if al else '') for k in ['organisme','montant_garantie','numero_garantie','numero_marche','titulaire','date_emission','date_du_jour']))
