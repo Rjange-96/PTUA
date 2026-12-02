@@ -14,6 +14,7 @@ def mk(nom,lignes):
   f=os.path.join(tempfile.mkdtemp(),nom);D.save(f);return f
 BE=mk('Authentification bonne execution.docx',['MODELE BE','Garantie {{numero_garantie}} de {{organisme}} : {{taux_garantie}} du marché {{numero_marche}}.','Fin : {{evenement_fin}}'])
 RG=mk('Authentification retenue.docx',['MODELE RETENUE','Retenue {{numero_garantie}} — {{organisme}} — {{montant_garantie}}'])
+PRF=mk('Prorogation.docx',['MODELE PROROG','Prorogation de {{numero_garantie}} jusqu’au {{nouvelle_echeance}}'])
 AV=mk('Authentification avance.docx',['MODELE AVANCE','Avance de {{montant_avance}} garantie par {{organisme}}'])
 def pick(pg,txt):
   pg.locator('#cd button',has_text=txt).first.click();pg.wait_for_timeout(250)
@@ -54,6 +55,19 @@ with sync_playwright() as p:
     E("$('#cd').close()")
     E("authList()");pg.wait_for_timeout(200)
     chk(nom+' liste des authentifications : modèle utilisé par garantie','modèle : ' in pg.inner_text('#cd'))
+    E("$('#cd').close()")
+    PR=PRF
+    E("tplList()");pg.wait_for_timeout(200);pg.set_input_files('#tpf',PR);pg.wait_for_timeout(600)
+    pick(pg,'prorogation');pick(pg,'validité');pg.wait_for_timeout(500)
+    if pg.locator('#cd button',has_text='Non, garder').count():pick(pg,'Non, garder')
+    pg.wait_for_timeout(900);E("$('#cd').open&&$('#cd').close()")
+    chk(nom+' modèle de prorogation : un seul pour tous les types',E("(()=>{const p=db.tpl.filter(t=>t.k=='prol');return p.length==1&&p[0].gx.length==0&&GTY.every(t=>tplForG('prol',t)[0].id==p[0].id)})()"))
+    E("tplMatrix()");pg.wait_for_timeout(200)
+    chk(nom+' tableau : choix authentification + prorogation','prorogation de délai' in pg.inner_text('#cd') and pg.locator('#cd select').count()==2)
+    E("$('#cd').close()")
+    E("gaCour('g1','prol');0");pg.wait_for_timeout(500)
+    if pg.locator('#adv').count():pg.fill('#adv','2027-06-30');pick(pg,'Continuer')
+    pg.wait_for_timeout(1000);v=pg.input_value('#cot');chk(nom+' prorogation générée avec le modèle','MODELE PROROG' in v)
     E("$('#cd').close()")
     chk(nom+' attributions conservées après contrôle des données',E("sanTpl(JSON.parse(JSON.stringify(db.tpl))).map(t=>t.gt.join('+')+'/'+t.gx.join('+')).join('|')")==E("db.tpl.map(t=>t.gt.join('+')+'/'+t.gx.join('+')).join('|')"))
     pg.close()
