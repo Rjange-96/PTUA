@@ -1,10 +1,10 @@
 {
- "version": "9.40",
+ "version": "9.41",
  "date": "2026-12-02",
  "importance": "normale",
  "notes": [
-  "🛡️ Un modèle de courrier pour chaque type de garantie : à l’ajout d’un modèle d’authentification ou de prolongation, choisissez le type de garantie concerné (soumission, avance de démarrage, bonne exécution, performance environnementale et sociale, retenue de garantie, parfait achèvement) ou « tous les types ».",
-  "Nouveau tableau « Modèle par type de garantie » (dans Mes modèles et dans Authentifications) : pour chaque type, choisissez le modèle d’authentification et le modèle de prolongation, ou le courrier intégré. Les boutons de chaque garantie utilisent automatiquement le modèle de son type.",
-  "Nouveaux champs pour vos modèles : {{evenement_fin}} (fin propre au type de garantie), {{taux_garantie}} (% du marché), {{montant_avance}}. Le courrier intégré d’authentification précise l’objet de chaque type de garantie."
+  "🔏 « Modèle de demande d’authentification » : un seul modèle sert désormais pour tous les types de garantie (soumission, avance de démarrage, bonne exécution, PES, retenue, parfait achèvement). Les champs {{type_garantie}}, {{evenement_fin}}, {{taux_garantie}}… s’adaptent automatiquement à chaque garantie.",
+  "Le tableau a été renommé et simplifié : un seul choix pour l’authentification ; la prolongation reste réglable par type (facultatif).",
+  "À l’ajout d’un modèle d’authentification, il remplace l’ancien pour tous les types (plus de question sur le type)."
  ]
 }
