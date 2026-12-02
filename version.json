@@ -1,10 +1,12 @@
 {
- "version": "9.42",
+ "version": "9.43",
  "date": "2026-12-02",
  "importance": "normale",
  "notes": [
-  "⏳ « Modèle de demande de prorogation de délai » pour les garanties : comme pour l’authentification, un seul modèle sert pour tous les types de garantie ; les champs ({{nouvelle_echeance}}, {{type_garantie}}, {{numero_garantie}}…) s’adaptent à chaque garantie.",
-  "Le tableau « Modèles de courriers des garanties » regroupe les deux choix : demande d’authentification et demande de prorogation de délai (ou courrier intégré).",
-  "À l’ajout d’un modèle de prorogation de garantie, il remplace l’ancien."
+  "🛡️ Garanties : deux rubriques bien distinctes, chacune avec son propre modèle de courrier. 🔏 Authentification (courrier envoyé à l’organisme garant après la remise de la garantie) et ⏳ Prorogation de délai (courrier exigeant une nouvelle garantie couvrant toute la période d’exécution).",
+  "Fiche garantie : nouveaux champs « Date de réception de la nouvelle garantie » et « N° / référence de la nouvelle garantie », sous la rubrique Prorogation.",
+  "Chaque garantie affiche deux blocs : état et boutons de l’authentification, état et boutons de la prorogation (Demander / Relancer, 📥 Nouvelle garantie reçue).",
+  "Quand la nouvelle garantie est reçue, l’application propose de créer sa fiche (même type, nouvelle échéance). Sans réception au-delà de 15 jours, la demande remonte dans les priorités.",
+  "Courrier intégré de prorogation reformulé : nouvelle garantie couvrant toute la période d’exécution prorogée."
  ]
 }

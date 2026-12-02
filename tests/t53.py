@@ -1,0 +1,40 @@
+# v9.43 — Garanties : deux blocs distincts (authentification / prorogation de délai), nouvelle garantie reçue, création de la fiche
+import sys,os;sys.path.insert(0,os.path.dirname(__file__))
+from t49_seed import SEED
+from playwright.sync_api import sync_playwright
+def P(*a):print(*a,flush=True)
+errs=[];F=[]
+def chk(l,v):
+  P(('OK  ' if v else 'ÉCHEC ')+l)
+  if not v:F.append(l)
+with sync_playwright() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+  for W,H,nom in [(1280,900,'pc'),(390,844,'iphone')]:
+    pg=b.new_page(viewport={'width':W,'height':H});pg.set_default_timeout(15000)
+    pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
+    pg.on('dialog',lambda d:d.accept())
+    pg.goto('http://localhost:8765/');pg.wait_for_timeout(2300);pg.evaluate(SEED);pg.wait_for_timeout(200)
+    E=lambda js:pg.evaluate(js)
+    E("db.garanties[0].statut='Active';db.garanties[0].echeance='2027-03-31';save();0")
+    gid=E("db.garanties[0].id")
+    E("tab='garanties';render();0");pg.wait_for_timeout(300)
+    t=E("gaQuick(db.garanties[0])")
+    chk(nom+' bloc authentification distinct','🔏 Authentification' in t and 'Demander l’authentification' in t)
+    chk(nom+' bloc prorogation distinct','⏳ Prorogation de délai' in t and 'Demander la prorogation' in t)
+    E(f"edit('garanties','{gid}')");pg.wait_for_timeout(300)
+    f=pg.inner_text('#df')
+    chk(nom+' formulaire : deux rubriques','Authentification de la garantie' in f and 'Prorogation de délai' in f and 'nouvelle garantie' in f.lower())
+    chk(nom+' champs réception de la nouvelle garantie',pg.locator('#df [name="prol_rec"]').count()==1 and pg.locator('#df [name="prol_nref"]').count()==1)
+    E("$('#dlg').open&&$('#dlg').close()")
+    E(f"(()=>{{const g=db.garanties.find(x=>x.id=='{gid}');g.prol_dem='2026-10-01';g.prol_ech='2027-09-30';save();render()}})()");pg.wait_for_timeout(300)
+    chk(nom+' prorogation demandée : nouvelle garantie attendue','nouvelle garantie attendue' in E("prolSt(db.garanties.find(x=>x.id=='"+gid+"')).l"))
+    chk(nom+' relance dans les priorités','Nouvelle garantie non reçue' in E("JSON.stringify(authTodo().map(o=>o.t))"))
+    n0=E("db.garanties.length")
+    E(f"prolForm('{gid}')");pg.wait_for_timeout(300);pg.fill('#prn','GBE-NOUV-1');pg.fill('#prd','2026-11-20')
+    pg.click('.mlf .pri');pg.wait_for_timeout(500)
+    pg.locator('#cd button',has_text='Oui, créer').click();pg.wait_for_timeout(500)
+    chk(nom+' réception enregistrée',E(f"db.garanties.find(x=>x.id=='{gid}').prol_rec")=='2026-11-20')
+    chk(nom+' nouvelle fiche créée avec la nouvelle échéance',E("db.garanties.length")==n0+1 and E("db.garanties.at(-1).echeance")=='2027-09-30' and E("db.garanties.at(-1).numg")=='GBE-NOUV-1')
+    chk(nom+' plus de relance après réception','Nouvelle garantie non reçue' not in E("JSON.stringify(authTodo().map(o=>o.t))"))
+    pg.close()
+  P('ÉCHECS :',len(F),F);P('erreurs :',errs);b.close()

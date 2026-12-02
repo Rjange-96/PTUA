@@ -76,7 +76,7 @@ with sync_playwright() as p:
     E("go('dash')");pg.wait_for_timeout(200);pg.fill('.ck-sr input','boulevard');pg.keyboard.press('Enter');pg.wait_for_timeout(400)
     chk(nom+' recherche depuis l’accueil',E("tab")=='search' and '2024-0112' in pg.inner_text('#sr'))
     E("go('garanties');render();gaAuthMenu('g1');0");pg.wait_for_timeout(200)
-    chk(nom+' menu 🔏 des lignes de garanties','Demander l’authentification' in pg.inner_text('#cd') and 'prolongation' in pg.inner_text('#cd'))
+    chk(nom+' menu 🔏 des lignes de garanties','Demander l’authentification' in pg.inner_text('#cd') and 'prorogation' in pg.inner_text('#cd'))
     E("$('#cd').close()")
     if nom=='iphone':chk(nom+' pas de débordement horizontal (recherche)',E("document.documentElement.scrollWidth<=innerWidth"))
     pg.close()
