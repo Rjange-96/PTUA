@@ -1,12 +1,12 @@
 {
- "version": "9.38",
+ "version": "9.39",
  "date": "2026-12-02",
  "importance": "normale",
  "notes": [
-  "⚖️ Audit juridique complet, corrections au Code des marchés publics (ord. n° 2019-679) : garantie de soumission de l’attributaire libérable dès la constitution intégrale de la garantie de bonne exécution (art. 96.2) ; libération de plein droit à l’expiration des délais de 15 et 30 jours (art. 99.3) ; avis au garant à envoyer avant l’expiration du délai de libération, et non à l’échéance de la garantie ; garantie d’avance rattachée aux art. 100 et 132 ; fourchette 3-5 % de la garantie de bonne exécution rattachée à l’art. 97.3 ; restitution de la retenue sous 30 jours après la réception définitive (art. 99.2).",
-  "Nouveaux contrôles : garantie de bonne exécution postérieure à l’OS de démarrage (art. 97.4), avenant portant sur une révision de prix contractuelle (art. 92.1), mainlevée donnée sans accusé depuis plus de 30 jours. La fausse alerte « passer le statut en Mainlevée obtenue » est supprimée.",
-  "Mentions corrigées : « minimum légal » du capital TRC remplacé par « exigence usuelle des CCAP » ; références au Code de la construction (art. 236-237, loi n° 2026-385) ; statut de la ratification de l’ARCOP. Le référentiel juridique enregistré sur vos appareils est mis à jour automatiquement.",
-  "📮 Nouveau : bouton « Garant avisé » (art. 99.3) — la garantie est alors maintenue jusqu’à la levée des réserves.",
-  "🪪 Carte d’identité en tête de chaque fiche marché : indice de conformité sur 100, montant actualisé, avancement, garanties en cours et liste des points à traiter avec leurs articles. L’indice apparaît aussi dans la liste des marchés et dans le dossier complet."
+  "✉️ Vos propres modèles Word pour les demandes d’authentification et de prolongation de délai : à l’ajout, indiquez l’usage du modèle ; il est ensuite utilisé automatiquement par les boutons « 🔏 Demander l’authentification » et « ⏳ Prolongation » de chaque garantie.",
+  "🪄 Conversion automatique : chargez un courrier que vous avez déjà rédigé pour une garantie réelle ; l’application y repère le n° de marché, le titulaire, l’organisme, le n° de la garantie, les montants et les dates, et les transforme en champs remplis pour toutes les autres garanties, en gardant votre mise en page.",
+  "🔏 Suivi de l’authentification de chaque garantie (demandée, en attente, authentique, non authentique) : liste « Authentifications » dans l’onglet Garanties, relance après 15 jours sans réponse, alerte immédiate si une garantie est déclarée non authentique. Nouveau champ « N° de la garantie ».",
+  "⏳ Prolongation : date d’échéance proposée automatiquement pour couvrir la fin du marché, demande datée et suivie.",
+  "🔎 Recherche de dossiers : tapez un n°, un titulaire, un organisme, un mot de l’objet, un n° de garantie ou le nom d’un fichier joint ; le dossier du marché remonte avec tout ce qui s’y rattache. Recherche tolérante aux fautes de frappe et aux n° tapés sans tiret, accessible dès l’accueil."
  ]
 }
