@@ -56,3 +56,4 @@ bash tests/run_all.sh
 
 À lancer après chaque modification, avant de publier.
 | t48.py | tableau de bord « Cockpit » : bandeau d’accueil, indice de santé, priorités cliquables, avancement des marchés, frise 90 jours, barres d’avancement dans la liste des marchés (PC et iPhone) |
+| t49.py | mainlevées assistées (art. 96, 99, 101 : délais, étapes, refus des dates futures, remboursement d’avance, courriers dont art. 99.3), contrôle des avenants (art. 92.2, 92.3, 92.6, 97.3), chronologie et frise, dossier complet du marché (PC et iPhone) |

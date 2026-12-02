@@ -1,11 +1,12 @@
 {
- "version": "9.36",
- "date": "2026-12-01",
+ "version": "9.37",
+ "date": "2026-12-02",
  "importance": "normale",
  "notes": [
-  "Nouveau tableau de bord « Cockpit » : bandeau d’accueil avec le résumé du jour, l’indice de santé du portefeuille (sur 100) et des boutons rapides ＋ Marché, ＋ Garantie, ＋ OS.",
-  "« À traiter en priorité » regroupe en une seule liste les garanties et assurances proches de l’échéance ou échues, les marchés en retard et les réserves ; un clic ouvre la fiche.",
-  "Avancement des marchés (part du délai consommée, en couleur si retard) et frise des 90 prochains jours. Cartes de chiffres cliquables.",
-  "Liste des marchés : barre d’avancement par marché, montants abrégés lisibles (ex. 98,00 Md FCFA), badges qui ne se coupent plus. En-tête plus compact sur iPhone."
+  "🔓 Mainlevées assistées : dans chaque fiche marché, l’application calcule quand chaque garantie doit être libérée (bonne exécution 15 j après la réception provisoire, retenue 30 j après la réception définitive, avance au fil du remboursement, soumission) et suit les 3 étapes : événement, mainlevée donnée, original restitué. Courriers prêts : mainlevée, mainlevée partielle d’avance, lettre recommandée au garant (art. 99.3) quand des réserves ne sont pas levées.",
+  "📑 Contrôle des avenants : jauge du plafond de 30 % (art. 92.3), avenant signé après la réception provisoire, prolongation signée après l’expiration du délai, autorisation préalable manquante ou tardive (art. 92.6 et 92.7), garantie de bonne exécution à compléter (art. 97.3).",
+  "🕰️ Chronologie du marché : frise (exécution, arrêts, retard, délai de garantie) et liste datée de tous les événements, passés et à venir.",
+  "🗂️ Dossier complet du marché : un document imprimable ou en PDF (synthèse, points d’attention, garanties, assurances, avenants, OS, réserves, chronologie, pièces jointes, visa).",
+  "Nouveaux champs : date et référence de l’autorisation préalable des avenants ; remboursement de l’avance et date de restitution de la garantie."
  ]
 }
