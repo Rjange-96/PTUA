@@ -1,12 +1,12 @@
 {
- "version": "9.43",
- "date": "2026-12-02",
- "importance": "normale",
+ "version": "9.44",
+ "date": "2026-12-03",
+ "importance": "securite",
  "notes": [
-  "🛡️ Garanties : deux rubriques bien distinctes, chacune avec son propre modèle de courrier. 🔏 Authentification (courrier envoyé à l’organisme garant après la remise de la garantie) et ⏳ Prorogation de délai (courrier exigeant une nouvelle garantie couvrant toute la période d’exécution).",
-  "Fiche garantie : nouveaux champs « Date de réception de la nouvelle garantie » et « N° / référence de la nouvelle garantie », sous la rubrique Prorogation.",
-  "Chaque garantie affiche deux blocs : état et boutons de l’authentification, état et boutons de la prorogation (Demander / Relancer, 📥 Nouvelle garantie reçue).",
-  "Quand la nouvelle garantie est reçue, l’application propose de créer sa fiche (même type, nouvelle échéance). Sans réception au-delà de 15 jours, la demande remonte dans les priorités.",
-  "Courrier intégré de prorogation reformulé : nouvelle garantie couvrant toute la période d’exécution prorogée."
+  "Audit de sécurité mensuel (décembre 2026) : deux failles corrigées.",
+  "Réunions : la durée d’une réunion est désormais toujours lue comme un nombre. Une sauvegarde ou une synchronisation piégée ne peut plus y cacher du code qui s’exécuterait à l’ouverture de l’onglet.",
+  "Dossier complet du marché : le taux de pénalité est désormais affiché comme simple texte, avec la même protection.",
+  "Onglet Statistiques : il s’affiche de nouveau correctement (il s’interrompait depuis l’ajout du n° de garantie).",
+  "Aucune autre faille trouvée : chiffrement, code d’accès, synchronisation, partage avec un collègue et serveur vérifiés."
  ]
 }
