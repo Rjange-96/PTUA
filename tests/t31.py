@@ -41,10 +41,14 @@ with sync_playwright() as p:
   # 2) ajout de modèles
   def add(f,i):
     alerts.clear();pc.evaluate("setTimeout(tplList,0)");pc.wait_for_timeout(300);pc.set_input_files('#tpf',f);pc.wait_for_timeout(1500)
-    if i is not None and pc.evaluate("$('#cd').open&&!!$('#cd button[data-i]')"):pc.click(f'#cd button[data-i="{i}"]');pc.wait_for_timeout(1500)
+    # v9.39+ : l'ajout pose une suite de questions (usage, puis destination) — i peut être une liste de réponses
+    for r in ([] if i is None else i if isinstance(i,list) else [i]):
+      if not pc.evaluate("$('#cd').open&&!!$('#cd button[data-i]')"):break
+      pc.click(f'#cd button[data-i="{r}"]');pc.wait_for_timeout(1500)
     pc.evaluate("$('#cd').open&&$('#cd').close()");return alerts[-1] if alerts else ''
-  m=add(T+'/modele.docx',2);P('Word ajouté :','ajouté' in m,'|',m.replace('\n',' | ')[:200])
-  m=add(T+'/modele.pdf',0);P('PDF ajouté :','ajouté' in m,'|',m.replace('\n',' | ')[:160])
+  # réponses : Word = Autre courrier → Les garanties ; PDF = Autre courrier → tous les éléments
+  m=add(T+'/modele.docx',[2,2]);P('Word ajouté :','ajouté' in m,'|',m.replace('\n',' | ')[:200])
+  m=add(T+'/modele.pdf',[2,0]);P('PDF ajouté :','ajouté' in m,'|',m.replace('\n',' | ')[:160])
   P('.doc refusé :','.docx' in add(T+'/ancien.doc',None),'| faux Word refusé :','refusé' in add(T+'/faux.docx',None),'| fichier piégé (bombe) refusé :','volumineux' in add(T+'/bombe.docx',None))
   P('modèles enregistrés :',pc.evaluate("db.tpl.map(t=>t.nom+' ('+t.ent+')').join(', ')"))
   # 3) utilisation : Word rempli

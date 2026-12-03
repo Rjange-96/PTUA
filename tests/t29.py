@@ -31,17 +31,17 @@ with sync_playwright() as p:
   pg.evaluate("setTimeout(syStart,0)");pg.wait_for_timeout(300);pg.click('#cd .pri');pg.wait_for_timeout(2500);pg.click('#cd .pri');pg.wait_for_timeout(500)
   alerts.clear()
   # 1) gros PDF : aucune fenêtre bloquante, jauge visible et qui avance
-  pg.evaluate("go('marches');edit('marches','m1')");pg.wait_for_timeout(300);pg.set_input_files('#fa',D+'/b700.pdf');pg.click('#dlg .pri');pg.wait_for_timeout(2500)
+  pg.evaluate("go('marches');edit('marches','m1')");pg.wait_for_timeout(300);pg.set_input_files('#fa',D+'/b700.pdf');pg.click('#dlg > .row .pri');pg.wait_for_timeout(2500)
   v1=pg.evaluate("+$('#job [role=progressbar]').getAttribute('aria-valuenow')")
   P('aucune fenêtre bloquante :',pg.evaluate("!$('#cd').open&&!$('#dlg').open"),'| jauge visible :',pg.evaluate("!$('#job').hidden"))
   pg.wait_for_timeout(2500);v2=pg.evaluate("+$('#job [role=progressbar]').getAttribute('aria-valuenow')")
   P('la jauge avance :',v2>v1,f'({v1} % → {v2} %) | texte :',pg.evaluate("$('#job .jd').textContent")[:90])
   P('pourcentage dans le titre de l’onglet :',pg.title()[:40])
   # 2) on continue à travailler pendant ce temps
-  pg.evaluate("go('garanties')");pg.wait_for_timeout(200);pg.evaluate("go('marches');edit('marches')");pg.wait_for_timeout(300);pg.fill('#df input[name=num]','M-PENDANT');pg.click('#dlg .pri');pg.wait_for_timeout(300)
+  pg.evaluate("go('garanties')");pg.wait_for_timeout(200);pg.evaluate("go('marches');edit('marches')");pg.wait_for_timeout(300);pg.fill('#df input[name=num]','M-PENDANT');pg.click('#dlg > .row .pri');pg.wait_for_timeout(300)
   P('fiche créée pendant la compression :',pg.evaluate("db.marches.some(m=>m.num=='M-PENDANT')"),'| jauge toujours là :',pg.evaluate("!$('#job').hidden"))
   # 3) file d'attente : un 2e envoi pendant le 1er
-  pg.evaluate("edit('marches','m2')");pg.wait_for_timeout(300);pg.set_input_files('#fa',D+'/scan15.pdf');pg.click('#dlg .pri');pg.wait_for_timeout(600)
+  pg.evaluate("edit('marches','m2')");pg.wait_for_timeout(300);pg.set_input_files('#fa',D+'/scan15.pdf');pg.click('#dlg > .row .pri');pg.wait_for_timeout(600)
   P('2e envoi mis en attente :',pg.evaluate("/en attente/.test($('#job').textContent)"))
   # 4) réduire / agrandir
   pg.click('#job [data-j=m]');pg.wait_for_timeout(300);P('jauge réduite :',pg.evaluate("$('#job').classList.contains('min')&&/%/.test($('#job').textContent)"))
@@ -70,7 +70,7 @@ with sync_playwright() as p:
   pg.evaluate("$('#cd').close()")
   # 8) verrouillage pendant un traitement : arrêt immédiat, rien d'affiché, aucun fichier orphelin
   nb=pg.evaluate("db.marches.find(m=>m.id=='m2').files.length")
-  pg.evaluate("edit('marches','m2')");pg.wait_for_timeout(300);pg.set_input_files('#fa',D+'/b700.pdf');pg.click('#dlg .pri');pg.wait_for_timeout(2500)
+  pg.evaluate("edit('marches','m2')");pg.wait_for_timeout(300);pg.set_input_files('#fa',D+'/b700.pdf');pg.click('#dlg > .row .pri');pg.wait_for_timeout(2500)
   pg.evaluate("lock()");pg.wait_for_timeout(3000)
   P('verrouillage : jauge masquée et vidée :',pg.evaluate("$('#job').hidden&&$('#job').innerHTML==''"),'| traitement arrêté :',pg.evaluate("!JOB.run"))
   pg.fill('#pin','Test#Jauge2026!');pg.evaluate("setTimeout(unl,0)");pg.wait_for_timeout(3500)
