@@ -1,4 +1,5 @@
-import json,hashlib
+import json,hashlib,datetime
+ISO=lambda n:(datetime.date.today()+datetime.timedelta(days=n)).isoformat()  # dates relatives : le test ne vieillit plus
 from playwright.sync_api import sync_playwright
 def P(*a):print(*a,flush=True)
 DB={};errs=[]
@@ -26,7 +27,7 @@ with sync_playwright() as p:
   pc.click('#v button.pri');pc.wait_for_timeout(300)
   pc.select_option('#df select[name=marche]','m1');pc.select_option('#df select[name=type]','Tous risques chantier (TRC)')
   pc.fill('#df input[name=assureur]','NSIA Assurances');pc.fill('#df input[name=police]','TRC-2026-0042');pc.fill('#df input[name=montant]','850000000');pc.fill('#df input[name=prime]','4250000')
-  pc.fill('#df input[name=effet]','2026-01-08');pc.fill('#df input[name=echeance]','2026-12-01');pc.click('#dlg .pri');pc.wait_for_timeout(500)
+  pc.fill('#df input[name=effet]',ISO(-330));pc.fill('#df input[name=echeance]',ISO(19));pc.click('#dlg .pri');pc.wait_for_timeout(500)
   P('assurance enregistrée :',pc.evaluate("db.assurances.map(a=>a.assureur+' / '+a.police+' / '+a.statut).join()"))
   P('alerte « 19 j restants » :',pc.evaluate("$('#tb').textContent.includes('j restants')"),'| bannière :',pc.evaluate("$('#al').textContent.includes('assurance(s) à renouveler')"))
   pc.screenshot(path='/tmp/as1.png')

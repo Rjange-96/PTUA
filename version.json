@@ -1,6 +1,12 @@
 {
- "version": "9.3",
- "date": "2026-11-13",
- "importance": "normale",
- "notes": "Nouvel onglet « Assistant sécurité » : un assistant IA de cybersécurité (analyse de liens, failles CVE, checklists). Il n’a accès à aucune donnée de PTUA ; les échanges ne sont pas enregistrés. Le numéro de version affiché en haut de l’écran est corrigé."
+ "version": "9.44",
+ "date": "2026-12-03",
+ "importance": "securite",
+ "notes": [
+  "Audit de sécurité mensuel (décembre 2026) : deux failles corrigées.",
+  "Réunions : la durée d’une réunion est désormais toujours lue comme un nombre. Une sauvegarde ou une synchronisation piégée ne peut plus y cacher du code qui s’exécuterait à l’ouverture de l’onglet.",
+  "Dossier complet du marché : le taux de pénalité est désormais affiché comme simple texte, avec la même protection.",
+  "Onglet Statistiques : il s’affiche de nouveau correctement (il s’interrompait depuis l’ajout du n° de garantie).",
+  "Aucune autre faille trouvée : chiffrement, code d’accès, synchronisation, partage avec un collègue et serveur vérifiés."
+ ]
 }
