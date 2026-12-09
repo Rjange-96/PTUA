@@ -1,12 +1,8 @@
 {
- "version": "9.45",
+ "version": "9.46",
  "date": "2026-12-09",
  "importance": "normale",
  "notes": [
-  "Bouton magnétique : les boutons principaux suivent légèrement le curseur sur ordinateur (désactivé sur téléphone et si les animations sont réduites).",
-  "Audit de sécurité mensuel (décembre 2026) : deux failles corrigées.",
-  "Réunions : la durée d’une réunion est désormais toujours lue comme un nombre. Une sauvegarde ou une synchronisation piégée ne peut plus y cacher du code qui s’exécuterait à l’ouverture de l’onglet.",
-  "Dossier complet du marché : le taux de pénalité est désormais affiché comme simple texte, avec la même protection.",
-  "Onglet Statistiques : il s’affiche de nouveau correctement (il s’interrompait depuis l’ajout du n° de garantie)."
+  "Bouton magnétique étendu : tous les boutons de l'application suivent doucement le curseur sur ordinateur, avec un mouvement plus fluide. Désactivé sur téléphone et si les animations sont réduites."
  ]
 }
